@@ -19,6 +19,7 @@ dependencies = [
   "buscarpy>=0.0.2",
   "destiny-deet",
   "dvc[ssh]>=3.67.1",
+  "fetch-everything-robot",
   "httpx>=0.28.1",
   "loguru>=0.7.3",
   "matplotlib>=3.11.2",
@@ -58,7 +59,9 @@ build.targets.wheel.packages = [
 
 [tool.uv]
 required-version = ">=0.13.6"
+override-dependencies = [ "packaging>=26.2" ]
 sources.destiny-deet = { git = "https://github.com/destiny-evidence/data-extraction-evaluation-toolkit.git", rev = "feature/465-decisions-backend" }
+sources.fetch-everything-robot = { git = "https://github.com/destiny-evidence/fetch-everything-robot" }
 sources.nacsos_data = [
   { git = "git+https://gitlab.pik-potsdam.de/mcc-apsis/nacsos/nacsos-data.git", tag = "v0.24.53" },
 ]
