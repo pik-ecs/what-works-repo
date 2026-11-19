@@ -123,8 +123,12 @@ def collect_annotations() -> "pd.DataFrame":
                 batch.annotations, usecols=["document_id", "incl"]
             )
             batch_human["annotator"] = "human"
-            batch_llm = pd.read_csv(
-                batch.deet_resolved_annotations, usecols=["document_id", "incl"]
+            batch_llm = (
+                pd.read_csv(
+                    batch.deet_resolved_annotations, usecols=["document_id", "incl"]
+                )
+                if batch.deet_resolved_annotations.exists()
+                else pd.DataFrame(columns=["document_id", "incl"])
             )
             batch_llm["annotator"] = "llm"
             if batch.deet_annotations.exists():

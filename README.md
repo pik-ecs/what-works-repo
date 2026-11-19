@@ -31,6 +31,27 @@ dvc remote modify ts01 user <pik-username> --local
 After adding or replacing data files, run `uv run dvc add data/<subdir>`,
 commit the changed `.dvc` pointer, and run `uv run dvc push`.
 
+## Full texts (Zotero + fer)
+Included items are exported to Zotero as RIS (`wwcs zotero-export`); each record's
+Extra field carries its Scopus ID, which is how library items, `data/pdfs/` files
+(named by Scopus ID) and the batch data join together.
+
+```bash
+# once: a Zotero API key with library editing permission
+fnox set ZOTERO_API_KEY
+
+uv run wwcs zotero-fetch-pdfs   # keymap + PDFs Zotero already has -> data/pdfs/
+uv run wwcs pdf-gap-fill        # the rest via fer (Crossref/Unpaywall), attached back in Zotero
+uv run dvc add data/pdfs && uv run dvc push
+```
+
+`data/pdfs/pdf_provenance.csv` records every fetch and failure and doubles as the
+resume ledger: re-running only touches items still missing a PDF (`--retry-failed`
+reopens failures). All commands take `--dry-run`; `pdf-gap-fill --limit 5` is a
+smoke test. Items included since the last sync are missing from Zotero:
+`uv run wwcs zotero-import` creates them (same Extra-field IDs, into the configured
+collection), then re-run the two harvest commands.
+
 ## Running the pipeline
 The annotation team annotates batches in NACSOS, 
 and this repo is used to process each batch according to the pipeline.

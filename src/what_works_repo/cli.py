@@ -68,3 +68,85 @@ def zotero_export(
     typer.echo(
         f"Wrote {records} records ({with_id} with a NACSOS ID in Extra) to {output}"
     )
+
+
+def _report(counts: dict) -> None:
+    lines = "\n".join(
+        f"  {key.replace('_', ' ')}: {value}"
+        for key, value in sorted(counts.items())
+        if value
+    )
+    typer.echo(f"PDF harvest report:\n{lines}")
+
+
+@app.command()
+def zotero_import(
+    dry_run: Annotated[
+        bool, typer.Option(help="List the delta; write nothing to Zotero.")
+    ] = False,
+) -> None:
+    """Create Zotero items for included items the keymap says are missing.
+
+    The machine-side import: builds items straight from batch metadata (no
+    RIS file), into the zotero.collection_key collection, with the same
+    Extra-field IDs. Run zotero-fetch-pdfs afterwards to refresh the keymap.
+    """
+    from what_works_repo.zotero_import import run
+    from what_works_repo.zotero_pdfs import client_from_settings
+
+    _report(run(client_from_settings(), dry_run=dry_run))
+
+
+@app.command()
+def zotero_fetch_pdfs(
+    dry_run: Annotated[
+        bool, typer.Option(help="Report what would be downloaded; write nothing.")
+    ] = False,
+    force: Annotated[
+        bool, typer.Option(help="Redownload even where a valid local PDF exists.")
+    ] = False,
+) -> None:
+    """Write the Scopus-ID keymap and download Zotero's PDFs into data/pdfs/.
+
+    Join key is the Scopus ID in each item's Extra field, put there by
+    `wwcs zotero-export`. After a real run: dvc add data/pdfs, commit the
+    pointer, dvc push.
+    """
+    from what_works_repo.zotero_export import included_ids
+    from what_works_repo.zotero_pdfs import (
+        client_from_settings,
+        load_provenance,
+        pull_pdfs,
+        save_provenance,
+    )
+
+    provenance = {} if dry_run else load_provenance()
+    counts = pull_pdfs(
+        client_from_settings(), included_ids(), provenance, dry_run=dry_run, force=force
+    )
+    if not dry_run:
+        save_provenance(provenance)
+    _report(counts)
+
+
+@app.command()
+def pdf_gap_fill(
+    dry_run: Annotated[
+        bool, typer.Option(help="Count gap categories; run no fer, write nothing.")
+    ] = False,
+    limit: Annotated[
+        int | None, typer.Option(help="Fetch at most this many DOIs (smoke test).")
+    ] = None,
+    retry_failed: Annotated[
+        bool, typer.Option(help="Retry items previously logged as not_found.")
+    ] = False,
+) -> None:
+    """Fetch missing PDFs with fer and attach them in Zotero.
+
+    Items are those included locally without a valid data/pdfs PDF. Results
+    and failures land in data/pdfs/pdf_provenance.csv, which doubles as the
+    resume ledger; re-running only touches what is still missing.
+    """
+    from what_works_repo.fer_harvest import run_gap_fill
+
+    _report(run_gap_fill(dry_run=dry_run, limit=limit, retry_failed=retry_failed))

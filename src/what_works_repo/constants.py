@@ -16,4 +16,10 @@ TABLES_DIR = Path("docs/tables")
 DEET_MEGABATCH_DIR = Path("data/processed/megabatch")
 ZOTERO_DIR = Path("data/processed/zotero")
 
+# PDFs keyed by Scopus ID, plus the Zotero join state; one DVC unit (data/pdfs.dvc)
+PDF_DIR = Path("data/pdfs")
+ZOTERO_KEYMAP = PDF_DIR / "zotero_item_keys.csv"
+PDF_PROVENANCE = PDF_DIR / "pdf_provenance.csv"
+ZOTERO_CRAWL_STATE = PDF_DIR / "zotero_crawl_state.json"
+
 STOPPING_THRESHOLD = 0.05

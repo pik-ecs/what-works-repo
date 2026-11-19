@@ -137,15 +137,29 @@ def _record(meta: dict, nacsos_id: str | None) -> list[str]:
     return lines
 
 
+def included_metadata(
+    scopus_ids: set[str] | None = None, refresh: bool = False
+) -> tuple[set[str], dict[str, dict], dict[str, str]]:
+    """Included scopus ids, their metadata, and the scopus -> NACSOS id table.
+
+    Metadata comes from the batches' items.jsonl, with a NACSOS lookup for
+    items that predate the batch layout. `scopus_ids` narrows the metadata
+    lookup; the included set is always complete.
+    """
+    included = included_ids()
+    id_map = refresh_item_id_map(force=refresh)
+    wanted = included if scopus_ids is None else included & scopus_ids
+    meta = _metadata_index(wanted)
+    meta.update(_fetch_missing_meta(wanted - meta.keys(), id_map))
+    return included, meta, id_map
+
+
 def run(output: Path, refresh: bool = False) -> tuple[int, int]:
     """Write the included-items RIS file to `output`.
 
     Returns (records, records_with_nacsos_id).
     """
-    included = included_ids()
-    id_map = refresh_item_id_map(force=refresh)
-    meta = _metadata_index(included)
-    meta.update(_fetch_missing_meta(included - meta.keys(), id_map))
+    included, meta, id_map = included_metadata(refresh=refresh)
     records = [_record(meta[sid], id_map.get(sid)) for sid in sorted(included)]
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join("\n".join(r) for r in records) + "\n", encoding="utf-8")
