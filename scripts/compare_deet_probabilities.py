@@ -1,9 +1,8 @@
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pandas as pd
 import typer
-from sklearn.metrics import f1_score, fbeta_score, precision_score, recall_score
-import matplotlib.pyplot as plt
 
 
 def main(path: Path, path2: Path):
@@ -20,6 +19,7 @@ def main(path: Path, path2: Path):
     ax.set_title("Comparison of system one probabilities between two datasets")
 
     plt.show()
+
 
 if __name__ == "__main__":
     typer.run(main)

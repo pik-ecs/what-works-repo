@@ -30,6 +30,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from typing import NoReturn
 
 AUTH_HELP = """\
 No GitHub token found. Either:
@@ -64,7 +65,7 @@ GUARD_BLOCK = """{indent}- repo: https://github.com/pre-commit/pre-commit-hooks
 """
 
 
-def fail(message: str) -> None:
+def fail(message: str) -> NoReturn:
     """Print a fatal error message and exit."""
     print(message)
     if "upgrade" in message.lower():

@@ -1,36 +1,37 @@
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 2700fd5671c633760d912769c041bfcde2b9a01b # v0.15.22
-    hooks:
-      - id: ruff
-        args:
-          - --config=pyproject.toml
-        exclude: ^src/what_works_repo/nacsos_api/generated/
-      - id: ruff-format
-        args:
-          - --config=pyproject.toml
-        exclude: ^src/what_works_repo/nacsos_api/generated/
-
-  - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "b82a24a520c5d496cb7b23b4e9b63537c280f51b" #v2.27.0
-    hooks:
-      - id: pyproject-fmt
-        files: ^pyproject\.toml$
-
-  - repo: https://github.com/astral-sh/ty-pre-commit
-    # ty version.
-    rev: 18b2b8bb1b9b90d2d21283756e89b07fc9c747bf # v0.0.95
-    hooks:
-      - id: ty
-        exclude: ^src/what_works_repo/nacsos_api/generated/
-
-  - repo: https://github.com/snakemake/snakefmt
-    rev: fdfb5d929c2a630a7c705a3d70dbdd69ed44334b  # v2.0.3
-    hooks:
-      - id: snakefmt
-
   - repo: local
     hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check
+        language: system
+        types_or: [python, pyi, jupyter]
+        exclude: ^(src/what_works_repo/nacsos_api/generated/|deet_projects/)
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi, jupyter]
+        exclude: ^(src/what_works_repo/nacsos_api/generated/|deet_projects/)
+        require_serial: true
+      - id: ty
+        name: ty check
+        entry: uv run ty check --quiet
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+      - id: snakefmt
+        name: snakefmt
+        entry: uv run snakefmt
+        language: system
+        files: (Snakefile|\.smk)$
+      - id: pyproject-fmt
+        name: pyproject-fmt
+        entry: uv run pyproject-fmt
+        language: system
+        files: ^pyproject\.toml$
       - id: dvc-pushed
         name: DVC data is pushed to remote
         entry: uv run python hooks/check_dvc_pushed.py

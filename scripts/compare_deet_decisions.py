@@ -1,10 +1,11 @@
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pandas as pd
 import typer
-from sklearn.metrics import f1_score, fbeta_score, precision_score, recall_score
-import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+)
 
 
 def main(path: Path, path2: Path):
@@ -19,8 +20,8 @@ def main(path: Path, path2: Path):
         ax=ax,
     )
 
-
     plt.show()
+
 
 if __name__ == "__main__":
     typer.run(main)
