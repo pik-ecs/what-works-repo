@@ -52,6 +52,16 @@ smoke test. Items included since the last sync are missing from Zotero:
 `uv run wwcs zotero-import` creates them (same Extra-field IDs, into the configured
 collection), then re-run the two harvest commands.
 
+## Relevance buckets (DEET decisions + Zotero subcollections)
+Each batch's final includes are scored by one bool predicate
+(`deet_projects/corpus_scoring/scoring_prompt.md`) answered by gpt-6-luna
+through DEET's decisions endpoint; the answer's probability ×100 is the score.
+The `score_batch_included` rule writes `batch_N/scores.csv` (resumable; smoke
+test with `uv run python src/what_works_repo/deet_orchestration/score_included.py N --limit 5`),
+then `zotero_sort_buckets` files the items into decade subcollections
+(`0-10` ... `90-100`) under the configured collection.
+Preview the moves with `uv run wwcs zotero-sort --dry-run`.
+
 ## Running the pipeline
 The annotation team annotates batches in NACSOS, 
 and this repo is used to process each batch according to the pipeline.

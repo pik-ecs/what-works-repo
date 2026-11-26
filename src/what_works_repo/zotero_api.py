@@ -15,6 +15,8 @@ from typing import Any
 
 import httpx
 
+from what_works_repo.logging import logger
+
 BASE_URL = "https://api.zotero.org"
 API_VERSION = "3"
 _PAGE = 100
@@ -71,7 +73,12 @@ class ZoteroClient:
                 continue
             if resp.status_code in ok_statuses:
                 return resp
-            resp.raise_for_status()
+            if resp.is_error:
+                # the body carries Zotero's actual complaint; a bare status
+                # makes every write failure a debugging session.
+                raise RuntimeError(
+                    f"{method} {path}: {resp.status_code} {resp.text[:300]}"
+                )
             return resp
         raise RuntimeError(f"Zotero still rate-limiting after 5 retries: {path}")
 
@@ -93,6 +100,8 @@ class ZoteroClient:
             if not page:
                 break
             items.extend(page)
+            if len(items) % 1000 < _PAGE:
+                logger.info(f"library crawl: {len(items)} items")
             if len(page) < _PAGE:
                 break
             start += _PAGE
@@ -118,6 +127,60 @@ class ZoteroClient:
                 for chunk in f.iter_bytes():
                     out.write(chunk)
         part.replace(dest)
+
+    def refresh_version(self) -> int:
+        """Fetch the library's current version for write preconditions.
+
+        Must be a data endpoint: the user/group profile endpoints report a
+        profile-scoped Last-Modified-Version, not the library's.
+        """
+        self._request(
+            "GET", f"{self.root}/items", params={"format": "json", "limit": 1}
+        )
+        return self.library_version
+
+    def list_collections(self) -> list[dict]:
+        """Every collection in the library (top-level and nested alike)."""
+        return self._request(
+            "GET", f"{self.root}/collections", params={"format": "json", "limit": 100}
+        ).json()
+
+    def create_collection(self, name: str, parent_key: str | None = None) -> str:
+        """Create a collection (subcollection when parent_key is given).
+
+        Write endpoints take JSON arrays of objects and answer with
+        {success: {index: key}, ...}. Nesting is the writable
+        parentCollection property (`collections` is an items-only field).
+        """
+        data: dict = {"name": name}
+        if parent_key:
+            data["parentCollection"] = parent_key
+        created = self._request(
+            "POST",
+            f"{self.root}/collections",
+            json=[data],
+            headers={"If-Unmodified-Since-Version": str(self.library_version)},
+        ).json()
+        key = created.get("success", {}).get("0")
+        if not key:
+            raise RuntimeError(f"collection creation failed: {created}")
+        return key
+
+    def update_items(self, updates: list[dict]) -> dict:
+        """Bulk-update items with partial records carrying key+version.
+
+        Field lists (e.g. `collections`) replace rather than merge, so pass
+        the full desired list. Max 50 items per call per the API docs.
+        """
+        return self._request(
+            "POST",
+            f"{self.root}/items",
+            json=updates,
+            headers={
+                "If-Unmodified-Since-Version": str(self.library_version),
+                "Zotero-Write-Token": uuid.uuid4().hex,
+            },
+        ).json()
 
     def attach_pdf(self, parent_key: str, path: Path) -> tuple[str, str]:
         """Attach a local PDF to an item.

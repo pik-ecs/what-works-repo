@@ -23,3 +23,10 @@ PDF_PROVENANCE = PDF_DIR / "pdf_provenance.csv"
 ZOTERO_CRAWL_STATE = PDF_DIR / "zotero_crawl_state.json"
 
 STOPPING_THRESHOLD = 0.05
+
+# Corpus relevance scoring: one bool predicate whose decision probability
+# (0-100) sorts each final include into a Zotero decade subcollection.
+CORPUS_SCORING_DIR = DEET_DIR / "corpus_scoring"
+SCORING_PROMPT = CORPUS_SCORING_DIR / "scoring_prompt.md"
+SCORING_CONFIG = CORPUS_SCORING_DIR / "default_extraction_config.yaml"
+ZOTERO_SORT_REPORT = Path("data/processed/zotero_bucket_sort.csv")

@@ -6,22 +6,39 @@ from what_works_repo.batch import Batch
 from what_works_repo.logging import logger
 from what_works_repo.settings import settings
 from what_works_repo.constants import (
+    BATCH_DIR,
     STOPPING_CRITERIA_TRIGGERED,
     STOPPING_THRESHOLD,
     RAW_DATA,
     DEET_MEGABATCH_DIR,
     DEET_DIR,
+    ZOTERO_SORT_REPORT,
 )
 
 batch = Batch.current()
 
 
+def _scored_batches() -> list[Batch]:
+    """Batches whose final includes are settled (human + DEET resolution done)."""
+    return [
+        b
+        for b in Batch.existing()
+        if b.annotations.exists() and b.deet_resolved_annotations.exists()
+    ]
+
+
+def _score_inputs(wildcards):
+    b = Batch(int(wildcards.n))
+    return [b.annotations, b.deet_resolved_annotations, b.items]
+
+
 def pipeline_target(wildcards):
     decision = checkpoints.decide_stopping.get().output[0]
     verdict = float(open(decision).read().strip())
+    bucketing = str(ZOTERO_SORT_REPORT)  # pulls each batch's scores.csv
     if verdict < STOPPING_THRESHOLD:
-        return str(decision)
-    return str(batch.next.items)
+        return [str(decision), bucketing]
+    return [str(batch.next.items), bucketing]
 
 
 rule all:
@@ -164,6 +181,33 @@ rule export_batch_resolved_deet_annotations:
         "uv run python src/what_works_repo/nacsos_rw/export_deet_annotation_resolutions.py "
         "{input} "
         "{output} "
+
+
+# The score is the predicate probability; zotero_sort_buckets files the items
+# into decade subcollections from these files. Wildcarded over all resolved
+# batches, so past batches backfill automatically.
+rule score_batch_included:
+    """Decision-model relevance score for the final includes of one batch."""
+    input:
+        _score_inputs,
+    output:
+        f"{BATCH_DIR}/batch_{{n}}/scores.csv",
+    shell:
+        "uv run python src/what_works_repo/deet_orchestration/score_included.py {wildcards.n}"
+
+
+def _sort_inputs(wildcards):
+    return [b.scores for b in _scored_batches()]
+
+
+rule zotero_sort_buckets:
+    """File every scored item into its Zotero decade subcollection."""
+    input:
+        _sort_inputs,
+    output:
+        ZOTERO_SORT_REPORT,
+    shell:
+        "uv run python src/what_works_repo/zotero_buckets.py"
 
 
 checkpoint decide_stopping:

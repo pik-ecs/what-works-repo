@@ -92,6 +92,16 @@ class Batch:
         return self.dir / "deet_resolution_scope_id.txt"
 
     @property
+    def scores(self) -> Path:
+        """Corpus scoring verdicts for this batch's final includes."""
+        return self.dir / "scores.csv"
+
+    @property
+    def scores_partial(self) -> Path:
+        """In-progress scoring pass; not a rule output (survives job failure)."""
+        return self.dir / "scores_partial.csv"
+
+    @property
     def deet_resolved_annotations(self) -> Path:
         return self.dir / "resolved_deet_annotations.csv"
 

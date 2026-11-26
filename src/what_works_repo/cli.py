@@ -70,13 +70,13 @@ def zotero_export(
     )
 
 
-def _report(counts: dict) -> None:
+def _report(counts: dict, title: str = "PDF harvest report") -> None:
     lines = "\n".join(
         f"  {key.replace('_', ' ')}: {value}"
         for key, value in sorted(counts.items())
         if value
     )
-    typer.echo(f"PDF harvest report:\n{lines}")
+    typer.echo(f"{title}:\n{lines}")
 
 
 @app.command()
@@ -127,6 +127,37 @@ def zotero_fetch_pdfs(
     if not dry_run:
         save_provenance(provenance)
     _report(counts)
+
+
+@app.command()
+def zotero_sort(
+    dry_run: Annotated[
+        bool, typer.Option(help="Report bucket moves; write nothing to Zotero.")
+    ] = False,
+    batches: Annotated[
+        str,
+        typer.Option(
+            "--batches", help="Comma-separated batch numbers to include (default all)."
+        ),
+    ] = "",
+) -> None:
+    """File scored items into decade subcollections of the Zotero collection.
+
+    Scores come from each batch's scores.csv (score_batch_included rule);
+    membership is recomputed every run, so re-scores self-heal.
+    """
+    from collections import Counter
+
+    from what_works_repo.zotero_buckets import collect_scores, run_sort
+    from what_works_repo.zotero_pdfs import client_from_settings
+
+    counts: Counter = Counter()
+    picked = {int(tok) for tok in batches.split(",") if tok.strip()} or None
+    for row in run_sort(
+        client_from_settings(), collect_scores(picked), dry_run=dry_run
+    ):
+        counts[row[3]] += 1
+    _report(dict(counts), title="Zotero bucket sort report")
 
 
 @app.command()
