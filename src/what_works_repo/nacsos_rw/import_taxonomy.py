@@ -17,7 +17,6 @@ missing, left alone when identical, and updated in place when it differs (refuse
 the scheme already has assignment scopes, unless `--force`).
 """
 
-import csv
 import json
 import re
 import uuid
@@ -59,24 +58,6 @@ from what_works_repo.nacsos_api.generated.models import (
 from what_works_repo.nacsos_api.generated.types import Unset
 from what_works_repo.settings import settings
 
-MAPPING_FIELDS = [
-    "annotation_scheme_id",
-    "vocab_project_id",
-    "vocab_version",
-    "scheme_uri",
-    "scheme_name",
-    "label_key",
-    "value",
-    "column",
-    "concept_uri",
-    "concept_id",
-    "pref_label",
-    "definition",
-    "scope_note",
-    "broader_uri",
-    "depth",
-    "sub_label_key",
-]
 DROPDOWN_MIN_CHOICES = 10
 # The NACSOS web UI flags label keys outside this pattern (no digits).
 LABEL_KEY_PATTERN = re.compile(r"[a-zA-Z_-]+")
@@ -334,19 +315,14 @@ def validate_mapping(mapping: list[dict], concepts: dict[str, Concept]) -> None:
             raise ValueError(f"label {key!r} values are not 0..n-1: {label_values}")
 
 
-def write_mapping(mapping: list[dict], version: str) -> tuple[Path, Path]:
-    """Write the mapping as CSV and JSON next to the vocabulary file."""
-    csv_path = taxonomy_file("mapping", version, "csv")
+def write_mapping(mapping: list[dict], version: str) -> Path:
+    """Write the mapping as JSON next to the vocabulary file."""
     json_path = taxonomy_file("mapping", version, "json")
-    csv_path.parent.mkdir(parents=True, exist_ok=True)
-    with csv_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=MAPPING_FIELDS)
-        writer.writeheader()
-        writer.writerows(mapping)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(
         json.dumps(mapping, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    return csv_path, json_path
+    return json_path
 
 
 class UploadResult(StrEnum):
@@ -455,10 +431,10 @@ def main(
     scheme, mapping = build_scheme(
         path, nacsos_project_id=settings.nacsos.project_id, version=version
     )
-    csv_path, json_path = write_mapping(mapping, version)
+    mapping_path = write_mapping(mapping, version)
     logger.info(
         f"{scheme.name}: {len(scheme.labels)} labels, {len(mapping)} concepts, "
-        f"scheme id {scheme.annotation_scheme_id}; mapping in {csv_path}, {json_path}"
+        f"scheme id {scheme.annotation_scheme_id}; mapping in {mapping_path}"
     )
     if dry_run:
         logger.info("dry run, nothing uploaded")
