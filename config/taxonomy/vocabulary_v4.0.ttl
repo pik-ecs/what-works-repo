@@ -1,0 +1,1379 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://wwcs.science/vocab/inclusion/WWCS000155> a skos:Concept ;
+    skos:definition "Exclude if not all 3 inclusion criteria are met: (1) The study evaluates at least one government policy already implemented or an intervention trialed in an experiment, designed to inform future policy. (2) The studied policy or intervention is intended or expected to materially influence climate mitigation outcomes. (3) The study uses a quantitative ex-post evaluation method, an experimental study design, or conducts an evidence syntheses including studies using these methods." ;
+    skos:inScheme <https://wwcs.science/vocab/inclusion> ;
+    skos:prefLabel "exclude study" ;
+    skos:scopeNote "The full inclusion criteria can be found in our screening guide." .
+
+<https://wwcs.science/vocab/inclusion/WWCS000156> a skos:Concept ;
+    skos:inScheme <https://wwcs.science/vocab/inclusion> ;
+    skos:prefLabel "Quantitative but not quasi-experimental" .
+
+<https://wwcs.science/vocab/jurisdiction/WWCS000143> a skos:Concept ;
+    skos:definition "Policies at the local or municipal level, including city councils and district authorities responsible for planning, service delivery, and local policy implementation." ;
+    skos:inScheme <https://wwcs.science/vocab/jurisdiction> ;
+    skos:prefLabel "Sub-national (local)" .
+
+<https://wwcs.science/vocab/jurisdiction/WWCS000144> a skos:Concept ;
+    skos:definition "Governance and policy implemented at the level of a single sovereign nation, including national legislation, strategic plans, and government-led programmes." ;
+    skos:inScheme <https://wwcs.science/vocab/jurisdiction> ;
+    skos:prefLabel "National" .
+
+<https://wwcs.science/vocab/jurisdiction/WWCS000145> a skos:Concept ;
+    skos:definition "Policies and governance at the level of regions or provinces within a single country, such as states, counties, or devolved administrations with defined policy responsibilities." ;
+    skos:inScheme <https://wwcs.science/vocab/jurisdiction> ;
+    skos:prefLabel "Sub-national (regional)" .
+
+<https://wwcs.science/vocab/jurisdiction/WWCS000146> a skos:Concept ;
+    skos:definition "Policies or governance operating at a regional geographic scale spanning multiple countries within a formally defined geographic or institutional bloc, such as the European Union or the African Union." ;
+    skos:inScheme <https://wwcs.science/vocab/jurisdiction> ;
+    skos:prefLabel "International (regional)" ;
+    skos:scopeNote "Distinct from 'Several countries', which refers to looser multi-country groupings without a formal regional structure." .
+
+<https://wwcs.science/vocab/jurisdiction/WWCS000147> a skos:Concept ;
+    skos:definition "Policy interventions or governance arrangements involving a defined group of countries acting together across national boundaries, such as bilateral partnerships or plurilateral coalitions, without necessarily sharing a geographic region or formal institutional structure." ;
+    skos:inScheme <https://wwcs.science/vocab/jurisdiction> ;
+    skos:prefLabel "International (multi-country)" ;
+    skos:scopeNote "Distinct from 'International, Regional', which refers to geographically or institutionally defined regional blocs." .
+
+<https://wwcs.science/vocab/jurisdiction/WWCS000148> a skos:Concept ;
+    skos:definition "The highest level of governance, encompassing worldwide institutions, agreements, and processes that operate across all nations." ;
+    skos:inScheme <https://wwcs.science/vocab/jurisdiction> ;
+    skos:prefLabel "Global" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000042> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000041> ;
+    skos:definition "A price-stability guarantee: the government agrees to pay the difference to a strike price when market prices fall below it, and collects it when prices exceed it." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Contract for difference" ;
+    skos:scopeNote """Boundary rules: Two-sided payment -> CfD. One-sided fixed payment per kWh -> Feed-in Tariff. Sliding premium over market price -> Feed-in Tariff (premium).
+Examples (included): UK CfD auctions; German 'Contracts for Climate' (Klimaschutzverträge); carbon CfDs for industry.
+Ambiguous cases: Two-sided sliding premium FiT (-> CfD if the paper calls it CfD or describes clawback; otherwise Feed-in Tariff).
+Typical terms: contract for difference; CfD; two-sided CfD; carbon contracts for difference; CCfD; strike price; reference price""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000043> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000041> ;
+    skos:definition "A fee on high-emission products (e.g. vehicles) whose revenue funds rebates for low-emission alternatives. Also commonly called a bonus/malus system." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Feebate" ;
+    skos:scopeNote """Boundary rules: Both a fee and a rebate in the same scheme -> Feebate. Separate fee and rebate not linked -> code Tax and Subsidy separately.
+Examples (included): French bonus-malus for vehicles; Norwegian vehicle registration fee with rebates.
+Ambiguous cases: Vehicle registration tax with CO2 rates plus separate EV rebate (-> Feebate only if paper treats it as a single scheme).
+Typical terms: feebate; bonus-malus; fee-rebate; revenue-neutral; CO2-based registration tax with rebate""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000044> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000041> ;
+    skos:definition "Price support, compensation mechanisms, allowances or payments from governments that increase incentives for low-GHG products or technologies, including targeted tax relief." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Subsidy, compensation or allowance" ;
+    skos:scopeNote """Boundary rules: Only when Feebate, FiT and CfD do not apply.
+Examples (included): EV purchase rebates; solar PV grants; energy-poverty allowances tied to efficiency measures; tax deduction for retrofits.
+Ambiguous cases: Social transfers unrelated to mitigation (not coded); household cash transfers funded by carbon revenue (-> code Tax and this category only if described as a climate instrument).
+Typical terms: rebate; grant; allowance; tax credit; tax relief; exemption; compensation; direct payment; purchase incentive; bonus""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000045> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000041> ;
+    skos:definition "A guaranteed long-term payment per unit of renewable electricity fed into the grid. It includes premiums that add a fixed or sliding bonus to the market price, or a pre-determined rate allocated through open allocation or via auctioning with competitive bidding" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Feed-in tariff" ;
+    skos:scopeNote """Boundary rules: Payment per unit of output with guaranteed duration -> FiT. Capital grants -> Subsidy. Two-sided strike price -> CfD.
+Examples (included): German EEG feed-in tariffs; feed-in premiums; renewable auctions with pay-as-bid fixed rates.
+Ambiguous cases: Net metering (code Subsidy, compensation or allowance with note); capacity payments (-> Subsidy, compensation or allowance).
+Typical terms: feed-in tariff; FiT; feed-in premium; FiP; guaranteed tariff; renewable auction; support scheme (EEG); price guarantee""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000047> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000046> ;
+    skos:definition """A compulsory payment set as a price per tonne of CO2e emitted. Carbon taxes generally function as an excise tax on fossil fuels based on their carbon content. It includes instruments such as fees, levies, duties or charges that are functionally identical to a GHG tax.
+
+Tax that prices GHG emissions per tonne of CO2e, usually as an excise on fossil fuels based on carbon content; includes identical fees, levies and duties (a)
+""" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Carbon tax" ;
+    skos:scopeNote """Boundary rules: Rate tied to carbon content / emissions -> Carbon tax. Rate tied to volume or energy -> Fuel excise tax.
+Examples (included): Swedish CO2 tax; British Columbia carbon tax; Canadian federal fuel charge; South African carbon tax.
+Ambiguous cases: fuel levy labelled 'CO2 surcharge' with energy-based rates (-> Fuel excise tax).
+Typical terms: carbon tax; carbon levy; carbon price; CO2 tax; carbon charge; fuel charge; carbon pricing""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000048> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000046> ;
+    skos:definition "Any other compulsory payment to governments that have climate relevance such as waste incineration taxes." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "other tax" ;
+    skos:scopeNote """Boundary rules: Use when no sibling fits.
+Examples (included): Waste incineration tax; landfill tax; vehicle ownership tax; aviation ticket tax; methane levy.
+Ambiguous cases: Vehicle registration tax based on CO2 (-> Other tax; Feebate if with rebate).
+Typical terms: landfill tax; aviation tax; vehicle tax; registration tax; plastics tax; methane fee""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000049> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000046> ;
+    skos:definition "A compulsory payment on electricity or heat consumption based on the amount consumed." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Electricity and heat excise tax" ;
+    skos:scopeNote """Boundary rules: Tax on the use of electricity/heat -> here. On fossil fuel inputs -> Fuel excise tax.
+Examples (included): German electricity tax; Danish heat tax.
+Ambiguous cases: Tax on electricity generation (code here only if described as per-unit consumption tax).
+Typical terms: electricity tax; energy tax; heating tax; excise duty on electricity""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000050> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000046> ;
+    skos:definition "A compulsory payment on fossil fuel consumption based on the amount consumed rather than the carbon content of the fuel." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Fuel excise tax" ;
+    skos:scopeNote """Boundary rules: Volume- or energy-based rate -> here. Carbon-based rate -> Carbon tax.
+Examples (included): Fuel duty (UK); petrol tax; diesel tax.
+Ambiguous cases: Mineral oil tax with CO2-differentiated rates (-> Carbon tax if explicitly framed by carbon content).
+Typical terms: fuel duty; fuel tax; gasoline tax; petrol tax; diesel tax; mineral oil tax; energy tax""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000051> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000046> ;
+    skos:definition "A compulsory payment for road use by transport vehicles, based on distance fees, road tolls or congestion charges." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Road use tax" ;
+    skos:scopeNote """Boundary rules: Charge per use of road infrastructure -> here. Tax on vehicle ownership -> Other tax. Fuel taxes -> Fuel excise tax.
+Examples (included): London congestion charge; HGV road toll; distance-based charge; Stockholm congestion tax.
+Ambiguous cases: Low emission zone charges (-> here if charge applies per entry; Bans if access is prohibited).
+Typical terms: congestion charge; road toll; road pricing; vignette; distance-based charge; kilometre charge""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000053> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000052> ;
+    skos:definition "An emissions trading system (ETS) where emitters can trade emission units (i.e. CO2, but also other GHGs) to meet their emission targets. ETSs include two main types of systems: “Cap-and-trade systems” and “baseline-and-credit systems”. In a cap-and-trade system, an absolute cap on emissions is fixed, and emission permits the sum of which is equal to the cap are auctioned out or distributed for free according to specific criteria. Under a baseline-and-credit system, baseline emissions levels are defined for individual regulated entities, and entities that reduce their emissions more than their baseline can earn credits that they sell to others who exceed theirs." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Carbon trading scheme" ;
+    skos:scopeNote """Boundary rules: Units represent GHG emissions -> here. Units for energy savings or RE -> Other trading scheme.
+Examples (included): EU ETS; RGGI; China national ETS; California cap-and-trade.
+Ambiguous cases: Offsets in compliance schemes (-> here with note).
+Typical terms: ETS; cap-and-trade; emissions trading; baseline-and-credit; tradable emission permits""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000054> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000052> ;
+    skos:definition "Other tradeable quota or certificate systems such as energy-efficiency obligations or renewable-energy certificates. These function similar to carbon trading schemes in that they place requirements on obligated parties to meet quantitative energy savings or renewable deployment targets, but allow them to purchase certificates by other entities that have fulfilled these obligations. This can provide an additional revenue stream for renewable energy producers, or can enhance the economic attractiveness of energy savings." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Other trading scheme" ;
+    skos:scopeNote """Boundary rules: Units are certificates for energy savings or renewable generation -> here.
+Examples (included): Renewable portfolio standard with RECs; Italian white certificates; UK Renewables Obligation.
+Ambiguous cases: RPS with tradable certificates (code here and Quotas).
+Typical terms: RECs; white certificates; green certificates; tradable quota; renewable obligation certificates
+Notes: These can be cross-coded with additional labels of the respective quota or standard from regulatory instruments.""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000056> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Charges on imports based on their carbon content, including carbon border adjustments and tariffs fostering mitigation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Tariff" ;
+    skos:scopeNote """Boundary rules: Charge at the border on imports -> Tariff. Domestic fiscal levy -> Tax. Quantitative restrictions or package of of new trading rules-> Trade policy.
+Examples (included): EU CBAM; tariffs on solar panels justified as climate policy; import duties on carbon-intensive goods.
+Ambiguous cases: Tariff reduction on green goods (-> Trade policy; code Tariff only if described as a carbon-based charge).
+Typical terms: carbon border adjustment; CBAM; border carbon adjustment; carbon tariff; import duty; trade tariff""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000059> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000057> ;
+    skos:definition "Direct funding for the creation and expansion of climate mitigation relevant infrastructure projects." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Infrastructure investments" ;
+    skos:scopeNote " BOUNDARY RULES : Physical assets (rail, grids, charging networks, district heating, cycling lanes) -> here. Research or demonstration projects -> R&D funding. Funds transferred to other governments for generic mitigation -> Other investments. AMBIGUOUS CASES RULING : Public charging stations built by a private operator under public contract (-> here if publicly funded and framed as infrastructure rollout; Subsidy if framed as operator grant). TYPICAL TERMS : infrastructure investment; public works; rollout; build-out; grid expansion; rail investment; charging infrastructure" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000060> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000057> ;
+    skos:definition "Government purchasing policies that aim to increase the sustainability and reduce the emissions intensity of goods and services that are bought for direct government use, such as vehicles, electricity, etc." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Public procurement" ;
+    skos:scopeNote "BOUNDARY RULES: Rule concerns the government's own purchasing -> here. Obligations on private firms -> Regulatory. Subsidy to consumers -> Subsidy. EXAMPLES: Green public procurement; low-carbon concrete requirement for public works; zero-emission bus purchase mandate for public fleets. TYPICAL TERMS : green public procurement; sustainable public procurement; GPP; public purchasing; government fleet" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000061> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000057> ;
+    skos:definition "Direct government funding of research, development, demonstration and deployment programmes or projects." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "R&D funding" ;
+    skos:scopeNote "BOUNDARY RULES: Funding for knowledge creation/demonstration -> here. Funding for commercial roll-out of mature technologies -> Subsidy. Funding of physical infrastructure at scale -> Infrastructure investment. EXAMPLES : ARPA-E style programmes; public demonstration plant for CCS; innovation grants for hydrogen research. AMBIGUOUS CASE RULINGS: R&D tax credits (code here, flag tax-based); pilot projects with commercial operation (-> here if described as demonstration). TYPICAL TERM: green public procurement; sustainable public procurement; GPP; public purchasing; government fleet" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000062> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Government support via repayable funding for specific mitigation activities, e.g. concessional loans extended with significantly better terms than market rates." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Loans" ;
+    skos:scopeNote """Boundary rules: Repayment obligation -> Loans. Non-repayable -> Subsidy. Guarantees without cash outlay -> Insurance.
+Examples (included): KfW energy-efficient refurbishment loans; green investment bank lending; concessional loans for EVs.
+Ambiguous cases: Soft loans with partial forgiveness (-> Loans if repayment predominates; add Subsidy if the paper highlights the grant component).
+Typical terms: concessional loan; soft loan; green loan; low-interest loan; revolving fund; on-bill financing; PACE; green bank""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000063> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Financial support paid to compensate for retiring assets early, e.g. closing plants before end of life." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Premium" ;
+    skos:scopeNote """Boundary rules: Compensation for early closure -> Premium. Payments per unit of output (feed-in premium) -> Feed-in Tariff. Payments for new low-carbon adoption -> Subsidy.
+Examples (included): Coal plant closure compensation; scrappage premiums for old boilers; buy-out of fossil assets.
+Ambiguous cases: Vehicle scrappage schemes (code Premium if the focus is retiring the old vehicle; code Subsidy if the focus is purchase of a new one; code both if explicit).
+Typical terms: closure compensation; scrappage premium; phase-out compensation; buy-out; early retirement payment; stranded-asset compensation; cash for clunkers""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000064> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Charges to users for services that have climate relevance, e.g. parking fees and public transport fees." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Charges for public services" ;
+    skos:scopeNote "BOUNDARY RULES: Payment is for a service rendered -> Charge. Payment is a general levy on an activity with externalities regardless of a service -> Tax. Congestion charges and road tolls are listed under Road use tax in this taxonomy: use Road use tax for them. EXAMPLES : Public parking fees; public transport fares; waste collection fees; water tariffs for public supply; public EV charging prices set by municipality. AMBIGUOUS CASES RULING : residential parking permit pricing (-> here)." .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000065> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Public insurance instruments covering mitigation-related risks." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Insurance" ;
+    skos:scopeNote """Boundary rules: Government acts as insurer or guarantor against risk -> here. Loan guarantees -> here if risk coverage is the main feature, otherwise Loans.
+Examples (included): Public guarantees for geothermal exploration risk; export credit insurance for renewables; CCS liability cover.
+Ambiguous cases: Loan guarantee (-> Insurance if no money lent by government; Loans if government lends).
+Typical terms: public insurance; risk guarantee; credit guarantee; liability cover; underwriting""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000066> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "The provisioning of loans, subsidies, insurance and other economic instruments to international state and non-state actors by governments." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "International climate finance" ;
+    skos:scopeNote """Boundary rules: Must be cross-coded with the underlying instrument (Loans, Subsidy, Insurance...). Domestic transfers never qualify.
+Examples (included): Green Climate Fund contributions; bilateral concessional loans for solar in Kenya; adaptation grants (if also mitigation).
+Ambiguous cases: ODA with climate marker (code only if climate-specific); payments for REDD+ results (code here plus Subsidy).
+Typical terms: climate finance; international climate finance; ODA; Green Climate Fund; results-based payments; development cooperation; North-South transfers
+Notes: select in addition to the detailed instrument, i.e. loan, subsidy, insurance, by which climate finance is conducted.""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000068> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000067> ;
+    skos:definition "Maximum permitted driving speeds, nation-wide or in certain areas." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Speed limits" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000070> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000069> ;
+    skos:definition "Mandatory requirements on the environmental performance or energy efficiency of products based on absolute limits. " ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Product specification standards" ;
+    skos:scopeNote """Boundary rules: Absolute technical thresholds -> here.
+Examples (included): minimum energy performance standards for appliances and equipment; minimum building/envelope airtightness requirements; or minimum building material thermal performance standards.
+Ambiguous cases: Ecodesign requirements: here.
+Typical terms: MEPS; ecodesign; minimum efficiency requirement; technical regulation; building code (component level)""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000071> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000069> ;
+    skos:definition "Mandatory requirements on the environmental performance or energy efficiency of products calculated per unit of output or activity rather than absolute limits." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Intensity standards" ;
+    skos:scopeNote """Boundary rules: Metric is relative (gCO2/km, kWh/m2, CO2/MJ) -> here. Fixed technical limit on product feature -> Product specification standards.
+Examples (included): Fleet fuel economy standards; low-carbon fuel standard; emission intensity standards for power plants; energy performance per m2 of building.
+Ambiguous cases: Building energy performance per m2: here (relative metric). MEPS stated as kWh per year: Product specification.
+Typical terms: performance standard; intensity standard; emission rate standard; CAFE; LCFS; fuel economy standard; benchmark""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000072> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Government-mandated quotas on the quantity or share of low-carbon products within certain categories. Can include quotas for biofuels blended into aviation, land or maritime fuels; or quotas for a share of electric vehicles in a firm's vehicle fleet or sales portfolio." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Quotas" ;
+    skos:scopeNote """Boundary rules: Mandated share/quantity -> here. If units are tradable -> Trading scheme (Other). Absolute prohibition -> Bans.
+Examples (included): Biofuel blending mandate; ZEV mandate; renewable portfolio standard
+Ambiguous cases: RPS with certificates: Quotas plus Other trading scheme. Fleet CO2 averages: Intensity/performance standards, not Quotas.
+Typical terms: quota; mandate; blending mandate; ZEV mandate; renewable portfolio standard; obligation; minimum share""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000073> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Government-mandated prohibitions on goods or activities, including temporary suspensions or progressive phase-outs." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Bans and moratoria" ;
+    skos:scopeNote """Boundary rules: Product/activity is prohibited (possibly from a date) -> here. Performance threshold that excludes some products -> Standards. Quota on share -> Quotas.
+Examples (included): Coal power phase-out law; ban on new internal combustion vehicle sales from 2035; moratorium on new coal licences; incandescent bulb ban.
+Ambiguous cases: Efficiency standard framed as a 'phase-out of inefficient lamps': Standards unless the paper calls it a ban; Ban of vehicles by emission class in a city zone: here.
+Typical terms: ban; prohibition; phase-out; moratorium; sunset; exclusion; restriction (absolute)""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000074> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Government mandates to report certain information, such as emissions, climate risks or others." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Regulation on accounting and reporting" ;
+    skos:scopeNote """Boundary rules: Mandatory disclosure duty on private actors -> here. Government checking disclosure of companies -> enforcement/monitoring of policies and regulations.
+Examples (included): Mandatory GHG reporting for large firms; climate-related financial disclosure; energy performance certificate duty.
+Ambiguous cases: Mandatory product labelling: Standardization of labels and certification.
+Typical terms: disclosure; mandatory reporting; accounting; TCFD; CSRD; reporting obligation""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000076> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000075> ;
+    skos:definition "Government mandated minimum or maximum prices for goods or services." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Price controls" ;
+    skos:scopeNote """Boundary rules: Price level fixed by government -> here. Price signal via tax -> Tax.
+Examples (included): Regulated retail energy prices; price cap on fuel; minimum price for renewable power (if not FiT); carbon price floor in ETS (-> ETS).
+Ambiguous cases: Price floors in an ETS: code Carbon trading scheme with note.
+Typical terms: price cap; price floor; regulated price; administered price; minimum price; price ceiling""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000077> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000075> ;
+    skos:definition "Regulation of transactions, either in the financial sector, or in the energy sector" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Regulation on transactions" ;
+    skos:scopeNote """Boundary rules: Provisional: applies to contract/transaction conditions rather than market structure.
+Examples (included): Rules for corporate PPAs; rules on trading of certificates.
+Ambiguous cases: Overlap with Market design.
+Typical terms: transaction rules; contract regulation; PPAs; settlement rules""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000078> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000075> ;
+    skos:definition "Rules governing which actors can access markets, such as in the case of electricity grid access by certain facilities or operators." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Market access regulation" ;
+    skos:scopeNote """Boundary rules: Right/obligation to be connected or traded -> here.
+Examples (included): Priority grid access for renewables; third-party access; connection obligations.
+Ambiguous cases: Priority dispatch: here.
+Typical terms: grid access; priority access; priority dispatch; third-party access; connection obligation; licensing""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000079> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000075> ;
+    skos:definition "Broad government decisions on the design of markets to promote climate goals." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Other market design" ;
+    skos:scopeNote """Boundary rules: Structural market decisions (e.g. capacity markets, bidding zones, auction format) -> here.
+Examples (included): Renewable energy auctions format; capacity mechanism; local flexibility markets.
+Ambiguous cases: Auction schemes: code Market design plus Feed-in Tariff if payment is guaranteed.
+Typical terms: market design; electricity market reform; auction design; capacity market; bidding zone""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000080> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Government defines areas where specific regulations apply (such as building height, density, low-emission zones...). This also includes defining how land may be used for different purposes, such as for agriculture, forestry, residential, commercial or industrial purposes." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Zoning and spatial planning" ;
+    skos:scopeNote """Boundary rules: Any land-use or zoning rules -> here. Other types of planning documents unrelated to land-use or non-binding -> Planning.
+Examples (included): Urban densification zoning; wind turbine setback rules; exclusion zones for fossil fuel extraction; low-emission zones.
+Ambiguous cases: Low-emission zones: here.
+Typical terms: zoning; land-use planning; spatial planning; setbacks; density; urban planning""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000081> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000069> ;
+    skos:definition "Government defines how products are produced." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Production standards" ;
+    skos:scopeNote """Boundary rules: Process rules rather than product characteristics.
+Examples (included): Best available technology requirement for industrial installations; leakage control requirements; flaring bans (-> Bans).
+Ambiguous cases: Overlap with Intensity/performance standards when expressed per unit.
+Typical terms: BAT; BREF; process standard; emission limit value for installations""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000082> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Governments set trade policy to e.g. encourage low-carbon development / encourage mutual reductions in emissions" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Trade policy" ;
+    skos:scopeNote """Boundary rules: Non-price trade measures -> here. Charges on imports -> Tariff.
+Examples (included): Export restrictions on coal; local-content requirements for renewables; import bans on non-compliant vehicles.
+Ambiguous cases: Tariff-rate quotas.
+Typical terms: export ban; local content; trade restriction; import restriction""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000084> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000069> ;
+    skos:definition "The creation of rules by the government for labelling and certification schemes so products can be compared on the basis of environmental impact, cost or efficiency. This category includes GHG offsets standards." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Labelling and certification standards" ;
+    skos:scopeNote """Boundary rules: Mandatory/harmonised label schemes -> here. Voluntary government campaigns -> Public information.
+Examples (included): EU energy label; ENERGY STAR (if regulated); organic/green certification schemes.
+Ambiguous cases: Voluntary labels: Public information unless mandated.
+Typical terms: labelling; certification; energy label; ecolabel; harmonisation""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000085> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000038> ;
+    skos:definition "Assistance provided to support the implementation of climate action or compliance with climate policy through information or expert advice, e.g. via government agencies." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Advice in implementation" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000086> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000038> ;
+    skos:definition "Government facilitated education, training and qualification programmes that raise awareness and build capacity to take climate action." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Education and training" ;
+    skos:scopeNote """Boundary rules: Skill-building -> here. Awareness-raising to the public -> Public information.
+Examples (included): Green skills training for installers; school curricula on climate; eco-driving training.
+Ambiguous cases: Eco-driving courses for professionals: here.
+Typical terms: training; education; qualification; curriculum; skills; capacity building; vocational""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000087> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000038> ;
+    skos:definition "Government initiatives that create awareness and disseminate information on climate change, e.g. through advertisements, leaflets, publications." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Public information/awareness campaigns" ;
+    skos:scopeNote """Boundary rules: One-to-many communication -> here. Individualised assistance -> Advice and aid in implementation.
+Examples (included): Energy-saving campaign; home energy reports; voluntary eco-label.
+Ambiguous cases: Nudges and social comparison feedback: here. Mandatory energy performance certificates: Regulation on accounting and reporting or Standards.
+Typical terms: awareness campaign; information campaign; communication; nudge; social norms; feedback; eco-label""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000088> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000038> ;
+    skos:definition "The collection, analysis and publication of climate- and environment-related information by the government." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Data collection, publication and analysis" ;
+    skos:scopeNote """Boundary rules: Level 3: collection (Public data collection) vs. dissemination (Publication of data/ analysis).
+Examples (included): National energy statistics; inventory reports.
+Ambiguous cases: Smart-meter rollout: code Infrastructure investment or Standards depending on description; Data collection only if purpose is government statistics.
+Typical terms: statistics; inventory; survey; data; monitoring; analysis""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000092> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000091> ;
+    skos:definition """A package of measures (binding or not binding) for achieving medium- to long-term aims.
+""" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Strategies" ;
+    skos:scopeNote """Boundary rules: A bundle/plan of several measures with a long-term aim -> here. A single measure -> code its instrument. A single measure that is a part of a long-term strategy --> code the instrument and strategy. Evaluations of policy mixes: if the policy mix is part of one strategy: code the strategy and each instrument, but if the authors are analysing the synergies between policies, only label each instrument.
+Examples (included): Long-term low-emission development strategy; national energy efficiency action plan; hydrogen strategy, Green New Deal.
+Ambiguous cases: 'Policy mix' studies: code Strategies only if the paper treats the package as an official strategy.
+Typical terms: strategy; action plan; roadmap; masterplan; programme; policy package""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000093> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000091> ;
+    skos:definition "Sectoral or economy-wide targets enshrined in law, obliging actors to reduce emissions on a set timescale." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Binding targets and goals" ;
+    skos:scopeNote """Boundary rules: Test: is the target in a statute or legally binding act? If yes -> Binding. If only in a policy document, plan, or pledge -> Non-binding. Legal status matters, not the strength of the language.
+Examples (included): Net-zero by 2050 in a climate act; legally binding sectoral carbon budgets; binding EU effort-sharing targets.
+Ambiguous cases: Legally enshrined target without penalty or enforceable obligation: still Binding if in law. Targets in secondary legislation: Binding.""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000094> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000091> ;
+    skos:definition "Sectoral or economy-wide targets that are non-binding, for example being declared in policy documents that are not enshrined in law." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Non-binding targets and goals" ;
+    skos:scopeNote """Boundary rules: Not in statute -> here.
+Examples (included): Announced 2030 goal in a strategy; voluntary renewable share goal; NDC without domestic law.
+Ambiguous cases: Targets in a law that explicitly states they are indicative: code here.
+Typical terms: pledge; aspiration; goal; ambition; indicative target; voluntary target.""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000096> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000095> ;
+    skos:definition "Government institutions that foster climate policy integration across ministries." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Interministerial policy coordination" ;
+    skos:scopeNote """Boundary rules: Cross-ministerial or cross-level coordination within government -> here. External stakeholder input -> Stakeholder engagement.
+Examples (included): Interministerial climate committee; climate mainstreaming unit; federal-state coordination body.
+Ambiguous cases: Multi-level coordination formalised in an agreement with sub-national governments: code Domestic agreements if the paper stresses the agreement; otherwise here.
+Typical terms: policy integration; coordination; mainstreaming; interministerial; whole-of-government; cross-sectoral""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000097> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000095> ;
+    skos:definition "The establishment of an external expert body that is formally tasked to advise the government on climate change." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Scientific advisory boards" ;
+    skos:scopeNote """Boundary rules: External (independent of the ministry) and formally mandated -> here. Internal units -> Policy coordination. 
+Examples (included): UK Climate Change Committee (advice on carbon budgets); Irish Climate Change Advisory Council; scientific advisory board.
+Ambiguous cases: Bodies with only a monitoring role: code Performance reviews, not Expert advice.
+Typical terms: climate council; advisory council; expert committee; independent advisory body; scientific panel""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000098> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000095> ;
+    skos:definition "Formal procedures to assess government performance on climate change, e.g. regular reporting by an expert advisory body." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Performance reviews" ;
+    skos:scopeNote """Boundary rules: Assessment of government delivery against targets -> here. MRV of private actors -> Governance (MRV). Evaluation done once by researchers -> not a policy.
+Examples (included): Annual progress reports to parliament; independent audit of climate plans; requirement for ex-post policy evaluation.
+Ambiguous cases: Global stocktake under the Paris Agreement: code Inter-/transnational agreements, add this category only if evaluated as a review mechanism.
+Typical terms: progress report; performance review; audit; stocktake; policy evaluation requirement; accountability mechanism""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000099> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000095> ;
+    skos:definition "Policies that formalize and/or institutionalize stakeholder input on climate change policies. " ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Stakeholder engagement processes" ;
+    skos:scopeNote """Boundary rules: Institutionalised participation procedures -> here. One-off public consultation reported as a process step -> not coded unless the procedure is the evaluated policy.
+Examples (included): Citizens' climate assembly; statutory consultation of social partners; permanent stakeholder platform.
+Ambiguous cases: Citizens' assemblies: here, even if non-binding.
+Typical terms: stakeholder engagement; consultation; participation; citizens' assembly; deliberation; social dialogue""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000100> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000101> ;
+    skos:definition "Government makes administrative and management decisions to respond to climate change." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Government administration and management" ;
+    skos:scopeNote """Boundary rules: internal to government and not directed at external actors. Purchasing -> Procurement rules; buildings investment -> Direct investment.
+Examples (included): Creation of a environmental ministry; environmental management system for public administration; carbon-neutral government target, evaluation of public servants based on climate indicators.
+Ambiguous cases: Carbon-neutral public sector targets: code Non-binding or Binding targets and goals; add this category only if the paper evaluates management practice.
+Typical terms: greening government; public sector emissions; own operations; environmental management system; EMAS""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000103> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000101> ;
+    skos:definition "Governmental action that ensures compliance with climate policies and regulation, including the staffing of enforcement agencies, the investigation of non-compliance and issuing of fines. It also includes the standardised monitoring, reporting and verification procedures to ensure compliance in market-based or regulatory systems for reducing emissions." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Enforcement/Monitoring of policies" ;
+    skos:scopeNote """Boundary rules: The paper evaluates how enforcement effort or penalties affect compliance -> here. Mere existence of a penalty clause in a regulation -> not coded here. Firm-level disclosure obligation as stand-alone policy -> Regulation on accounting and reporting. 
+Examples (included): Increase in inspector numbers; higher fines for non-compliance with fuel standards; audits of building energy codes.
+Ambiguous cases: Non-compliance penalties in an ETS: treat as part of the ETS unless the paper evaluates enforcement separately. Traffic fines for speeding: code Speed limits, add Enforcement if enforcement intensity (e.g. cameras) is evaluated. Verification of ETS installations; monitoring rules for the CDM
+Typical terms: enforcement; compliance; non-compliance; penalty; sanction; fine; inspection; audit; reporting and verification; verification; accreditation; reporting protocol""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000104> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000040> ;
+    skos:definition "Agreed action by governments in coordination with domestic, sub-national state or non-state actors." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Domestic agreements" ;
+    skos:scopeNote "BOUNDARY RULES: Counterpart is inside the same country -> Domestic. Counterpart is another state or an international organisation -> Inter-/transnational. Agreement between a national government and its own regions -> Domestic.                                                                                                                                          AMBIGUOUS CASES : Corporate net-zero pledge not involving government (exclude from taxonomy: not a government instrument); Regional Greenhouse Gas Initiative (-> Trading scheme, plus Inter-/transnational agreement if the paper stresses the interstate compact)." .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000105> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000040> ;
+    skos:definition "Agreed action by governments in coordination with intergovernmental or transnational actors." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Inter-/transnational agreements" ;
+    skos:scopeNote "BOUNDARY RULES : Any state-to-state or state-to-IGO commitment. Supranational legislation binding member states (e.g. EU Directive) is NOT an agreement but a Regulatory instrument of the supranational body. AMBIGUOUS CASES : Just Energy Transition Partnership (code Inter-/transnational agreement plus International climate finance). TYPICAL TERMS: international agreement; treaty; protocol; bilateral/multilateral agreement; accord; coalition; partnership; linking agreement" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000153> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000057> ;
+    skos:definition "The government provides a public service that has a mitigation-relevant purpose or effect and the policy concerns the service supply itself (existence, coverage, frequency, quality or price level)." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Provision of public services" ;
+    skos:scopeNote """Boundary rules: User price or fee of the service (fares, parking fees, fare-free transit) -> Charges for public services or the provision of public goods. One-off funding of physical assets (rail line, charging network) -> Infrastructure investment. 
+Examples (included): Publicly operated bus, tram or rail service; higher service frequency or wider coverage; municipal bike-sharing; municipally operated public EV charging; public waste collection and recycling; municipal district heating; free retrofit services delivered by a public body.
+Ambiguous cases: Free public transport -> Charges; add this category only if added capacity is also evaluated. Public charging built under public contract -> Infrastructure investment for the build-out; this category only if the operating service is evaluated. Public enterprise supplying a service on commercial terms -> code only if the government mandates it for a climate purpose. Public energy audits -> Advice and aid in implementation.
+Typical terms: public service provision; public transport supply; service expansion; service frequency; municipal service; publicly operated; public utility; bike-sharing scheme; district heating; waste collection.""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000154> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000041> ;
+    skos:definition "Removal or reduction of existing subsidies that generate climate harms at the production or consumption end, especially fossil fuel subsidies." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:prefLabel "Removal of subsidy" ;
+    skos:scopeNote "Boundary rules: Policy removes/reduces an existing subsidy -> here. Introducing a tax on fuels that were not subsidised -> Tax. Raising an existing excise -> Fuel excise tax. Examples (included): Indonesia fuel subsidy reform; Nigeria petrol subsidy removal; phase-out of tax exemptions for aviation fuel. Ambiguous cases: Removal of preferential tax treatment of diesel (-> here); end of FiT for renewables (-> code as Feed-in Tariff change, not Subsidy removal, because the removed subsidy is climate-beneficial). Typical terms: fossil fuel subsidy reform; subsidy phase-out; subsidy rationalisation; energy price reform; tax expenditure removal" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000007> a skos:Concept ;
+    skos:altLabel "CH4",
+        "CO2",
+        "Carbon dioxide",
+        "Climate forcing",
+        "GHG",
+        "Methane",
+        "carbon sequestration" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000113> ;
+    skos:definition "Changes in greenhouse gas emissions, such as carbon dioxide, methane, nitrous oxide and fluorinated gases. Also includes changes in carbon removals or the size of carbon sinks on land or in geological storage. It also captures emission intensities." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Greenhouse Gas Emission and Sinks" ;
+    skos:scopeNote "Typical terms/outcome variables: GHG emissions, CO2 emissions, CH4 emissions, N2O emissions, F-Gas emissions, emissions from land use, land use change and forestry (LULUCF), carbon sequestration" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000008> a skos:Concept ;
+    skos:altLabel "biological diversity",
+        "ecosystem",
+        "ecosystem service",
+        "species" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000115> ;
+    skos:definition "Changes in the diversity of species and ecosystems, or changes related to habitat protection." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Biodiversity" ;
+    skos:scopeNote """Typical terms/outcome variables: genetic variability, species diversity, ecosystem diversity, phylogenetic diversity, protected area, oceans, nature reserves, forests, species, plants, marine protected areas, wetlands, insects, mammals, birds
+Do not use when: forests, wetlands, grasslands etc. are studied purely as carbon sinks (-> Energy, emissions and pollution/Greenhouse Gas Emission and Sinks)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000012> a skos:Concept ;
+    skos:altLabel "WASH",
+        "aquatic pollution",
+        "contamination",
+        "pollution",
+        "water contamination",
+        "water pollution" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000115> ;
+    skos:definition "Changes in the quality of water resources, such as reductions in water pollution or eutrophication." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Water Quality" ;
+    skos:scopeNote """Typical terms/outcome variables:  surface water, lakes, rivers, oceans, reservoirs, groundwater, drinking water, habitat, sanitation, hygiene, sewage, wastewater, waterborne diseases, bacteria
+Do not use when: accessibility and security of water for humans is studied (->Social outcome/Resource security/Water security)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000013> a skos:Concept ;
+    skos:altLabel "contamination",
+        "land",
+        "pollution",
+        "soil contamination",
+        "soil pollution" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000115> ;
+    skos:definition "Changes in soil quality, such as improved soil fertility or reduced degradation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Soil quality" ;
+    skos:scopeNote "Typical terms/outcome variables: soil texture, bulk density, porosity, water content at saturation, aggregate stability, penetration resistance, hydrological information, water infiltration, water availability, chemical soil properties, pH levels, potential of hydrogen, acidity, basicity, nutrient levels, soil organisms, earthworms, millipedes, centipedes, ants, spiders, soil structure, degradation of contaminants, nutrient cycling, soil contamination, soil pollution, land pollution, contamination with chemicals or pesticides, fertility " .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000014> a skos:Concept ;
+    skos:altLabel "Competitiveness",
+        "GDP",
+        "Gross domestic product",
+        "Output" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000124> ;
+    skos:definition "Changes in economic production and consumption, including GDP, the output of firms and household consumption." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Economic production / consumption" ;
+    skos:scopeNote """Typical terms/outcome variables: output of firms, sectors, economies, countries, cities, regions etc., production/consumption levels, amounts of products produced/consumed
+Do not use when: energy production/consumption is studied (-> Environmental outcome/Energy, emissions and pollution/Energy use)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000015> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000122> ;
+    skos:definition "The emission reduction achieved per unit of cost or burden of the policy." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Policy Efficiency" ;
+    skos:scopeNote "Do not use when: effectiveness of policy is measured in total amounts of emissions (-> Environmental outcome/Energy, emissions and pollution/Greenhouse Gas Emission and Sinks), but only when measured in relation to cost or burden of policy" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000016> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000124> ;
+    skos:definition "Changes in output per unit of factor inputs, where inputs can be labour, capital, resources, costs, emissions or energy." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Productivity" ;
+    skos:scopeNote "Typical terms/outcome variables: total factor productivity, labour productivity, capital productivity, resource productivity, energy productivity, emission productivity, carbon productivity" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000018> a skos:Concept ;
+    skos:altLabel "Energy price",
+        "Inflation" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "Changes in the prices of goods and services resulting from the policy, including energy prices and inflation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Prices of goods and services" ;
+    skos:scopeNote "Do not use when: Changes in emission allowance prices are assessed (-> Policy uptake)" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000019> a skos:Concept ;
+    skos:altLabel "asset",
+        "fund",
+        "insurance",
+        "investment",
+        "investment fund",
+        "loan",
+        "stock market",
+        "valuation",
+        "volatility" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "The effects of the policy on financial markets, including asset prices, valuations and volatility." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Financial market outcomes" ;
+    skos:scopeNote """Includes the creation and retirement of financial products and their valuation. Includes tradable and non-tradable assets, such as stocks, loans, funds, insurance products, etc.
+Typical terms/outcome variables: asset price, trading volume, valuation, volatility, fluctuation
+Do not use when: emission allowance prices, volatility, valuations, trading volumes etc. are studied (->Policy uptake and support/Policy uptake)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000023> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000119> ;
+    skos:definition "Changes in the availability, access and stability of food supplies." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Food security" ;
+    skos:scopeNote "Typical terms/outcome variables: Food Insecurity Experience Scale, nutrition scores, number of calories per person per day, undernourishment, hunger, food insecurity, Household Food Insecurity Access Scale, Household Dietary Diversity Scale, Household Hunger Scale" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000024> a skos:Concept ;
+    skos:altLabel "fuel poverty" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000119> ;
+    skos:definition "Changes in the reliability, security and continuity of energy supplies. Energy security is here meant as a social outcome, i.e. for households and small and medium sized enterprises." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Energy security" ;
+    skos:scopeNote """Typical terms/outcome variables: number of households unable to afford energy costs, number of households indebted with energy provider
+Do not use when: energy access is studied (->Equity and distribution/Access)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000025> a skos:Concept ;
+    skos:definition """Behavioural outcomes are categorised by the types of behaviours and usually measured by an intensity measure. Types of behaviours could e.g. be the mode of transport, the type of food consumed, the choice of leisure activity, etc. Intensities can be durations, amounts, frequency, etc. For example, the use of a mode of transport could be measured in the frequency it is chosen, the time spent with it, or the distance traveled. All these would be summariesed as intensity. Other examples for heating behaviour would be temperature, number or size of heated rooms, or frequency of heating days.
+
+More examples for behavioural outcomes are provided in this study, classified by "avoid", "shift", "improve": https://www.nature.com/articles/s41558-018-0121-1""" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Behavioural Outcome" ;
+    skos:scopeNote """Typical terms/outcome variables: durations, amounts, frequencies of activities
+Do not use when: changes are measured in energy use, fuel use or emission change (→ Environmental outcome/Energy, emissions and pollution), measured in land, water or resource use, or in waste generation (→ Environmental outcome/Resource use), behaviours are linked directly to the uptake of the policy (e.g. application for subsidy) (→ Policy uptake and support) or to an educational activity (→ Social outcomes/Education and skills) or economic activity (i.e. corporate behaviours) (→ Economic outcome)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000026> a skos:Concept ;
+    skos:altLabel "R&D",
+        "RD&D",
+        "demonstration",
+        "deployment" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000121> ;
+    skos:definition "Changes in research, development and demonstration activity, such as the amount of funds dedicated to these activities, or patenting trends." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Research and Development" ;
+    skos:scopeNote "Typical terms/outcome variables: research funds, registered patents etc." .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000027> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000121> ;
+    skos:definition "Changes in the stock of capital, including overall investment and shifts in investment patterns, e.g. towards green investments." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Investment and capital formation" ;
+    skos:scopeNote """Typical terms/outcome variables: monetary values of stocks or flows of capital investments
+Do not use when: for non-monetary capacities/stocks/shares of technologies or other forms of capital (->Technology Adoption), investments/trading in stocks or other shares of corporations (-> Financial Market outcomes), investments into research activity (-> Research & Development)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000029> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000121> ;
+    skos:definition "Deployment and installation of technologies, including physical installations of factories and plants, vehicle fleets, heating/cooling systems, appliances etc., their capacities, composition, energy source including electrification. This includes uptake and deployment of new technologies and retirement or phase down of existing installed capacity." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Technology Deployment/Retirement" ;
+    skos:scopeNote """Typical terms/outcome variables: stock, share, capacities, trend in energy plants, machines, factories, renewable energies, electric/combustion vehicles, heating/cooling systems, appliances etc. 
+Do not use when: outcome is specified in monetary terms (->Investment and capital formation) or as research/demonstration of a technology (->Research and Development), use or production of energy from renewable (->Environmental outcome/Energy, emissions and pollution/Energy use) or fossil sources (->Environmental outcome/Energy, emissions and pollution/Fossil fuel use) is studied """ .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000030> a skos:Concept ;
+    skos:altLabel "Energy mix",
+        "LNG",
+        "coal",
+        "diesel",
+        "extraction",
+        "fuel",
+        "fuel production",
+        "natural gas",
+        "oil",
+        "petrol" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000113> ;
+    skos:definition "Changes in the consumption and extraction of fossil fuels, including for electricity, heat and transport. Can include switching between fuels (e.g. coal to gas)." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Fossil fuel use" ;
+    skos:scopeNote """If a study assesses the "energy mix" including fossil and renewable energy sources, select energy use and fossil fuel use.
+Typical terms/outcome variables: coal extraction, natural gas extraction, oil extraction, coal consumption, natural gas consumption, oil consumption, oil refinement, diesel, petrol, LNG, heavy oil, fuel imports, fuel exports, can be expressed in volumes or energy content
+Do not use when: usage behaviours, like heating or driving behaviours, energy saving practices etc., are studied not measured in energy measures (-> Behavioural Outcome), energy production/extraction capacities or facilities, like plants, mines, refineries, etc. are studied (->Economic outcome/Innovation and investment/Technology deployment/retirement)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000032> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000116> ;
+    skos:definition """Access to electricity and non-electricity services, including heating, cooling, sanitation, roads, modes of transport, education, markets, etc. Electricity/heating/cooling access can either be via grid-connection or decentralised generation (e.g. solar home system). It can also refer to intermittent access, such as number of hours served. These can either be improved or restricted by new policies and infrastructures. 
+
+Access is here meant as a social outcome, i.e. for households and small and medium sized enterprises.""" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Access" ;
+    skos:scopeNote """Typical terms/outcome variables: Grid-access, household electricity, home energy
+Do not use when: Energy access for large corporations is studied (->Environmental outcome/Energy, emissions and pollution/Energy use)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000033> a skos:Concept ;
+    skos:altLabel "fuel poverty" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000116> ;
+    skos:definition """Affordability of energy, food, housing, transport, etc. Affordability measures changes in relation to e.g. total household expenditure or income.
+""" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Affordability" ;
+    skos:scopeNote "Do not use when: pure changes in prices are studied (->Economic outcome/Prices for goods and services)" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000034> a skos:Concept ;
+    skos:altLabel "acceptance",
+        "awareness",
+        "stance",
+        "willingness to pay" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000004> ;
+    skos:definition "The level of public acceptance and support for the policy, including the attitudes of target groups and other affected stakeholders." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Public Support" ;
+    skos:scopeNote """Typical terms/outcome variables: attitude, support, willingness to pay, acceptance, awareness, perception, stance
+Do not use when: attitudes toward anything but the policy is studied (-> Attitudes)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000109> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000035> ;
+    skos:definition "Changes in the amount of water consumed or withdrawn." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Water use" ;
+    skos:scopeNote """Typical terms/outcome variables: volumes of water used, use of water from different sources
+Do not use when: wastewater is studied (->Waste generation) or the quality of water is studied (->Biodiversity and ecosystems/Water quality)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000110> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000035> ;
+    skos:definition "Changes between different land use types, such as forest land, crop land, pasture land, urban land. Associated with deforestation, afforestation and urbanisation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Land use" ;
+    skos:scopeNote "Do not use when: Land use changes are studied for the related greenhouse gas emissions or sequestration (->Energy, emissions and pollution/Greenhouse gas emission and sinks) or for impacts on biodiversity (->Biodiversity and ecosystems/Biodiversity)" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000111> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000035> ;
+    skos:definition "Changes in the extraction and use of natural resources other than water and land, such as minerals or biomass." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "other resource use" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000112> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000035> ;
+    skos:definition "Changes in the amount and type of solid and liquid waste generated." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Waste generation" ;
+    skos:scopeNote "Typical terms/outcome variables: tonnes or volumes of generated waste" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000114> a skos:Concept ;
+    skos:altLabel "MWh",
+        "TWh",
+        "cooling",
+        "electricity",
+        "energy consumption",
+        "energy intensity",
+        "energy production",
+        "heating",
+        "kWh",
+        "renewable energy" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000113> ;
+    skos:definition "Changes in the amount of energy consumed, demanded, supplied, or stored, energy intensity per sector, or the share of renewable energy sources." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Energy use" ;
+    skos:scopeNote """If a study assesses the "energy mix" including fossil and renewable energy sources, select energy use and fossil fuel use. Grid reliability and grid access for corporations should also be captured here. Energy use includes electricity, heating, cooling, total energy consumption etc. if expressed in measures of energy (i.e. kWh, MWh, TWh, joule).
+Typical terms/outcome variables: energy use, energy production, energy consumption, energy intensity, energy efficiency, energy saving, electricity, heating, cooling
+Do not use when: energy usage behaviours, like heating days, room temperatures, energy saving practices etc., are studied not measured in energy measures (-> Behavioural Outcome), energy production capacities or facilities, like plants, grids, batteries, etc. are studied (->Economic outcome/Innovation and investment/Technology deployment/retirement), energy access (->Social outcome/Equity and distribution/Access) or energy security (->Social outcome/Resource security/Energy security) for households or small and medium enterprises is studies """ .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000118> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000003> ;
+    skos:definition "Changes in educational attainment, skills and human capital resulting from the policy." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Education and skills" ;
+    skos:scopeNote "Typical terms/outcome variables: course participation, course completion, engagement rates, certification attempts, content access rates, session attendance, progression, resource downloads, interest scores, performance scores" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000120> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000119> ;
+    skos:definition "Changes in the availability, reliability and quality of water supplies." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Water security" ;
+    skos:scopeNote "Typical terms/outcome variables: water scarcity index, drought index, groundwater depletion, water quality index" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000123> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000122> ;
+    skos:definition "The change in welfare resulting from the policy, including gains and losses to different groups, often expressed as an economic valuation of policy outcomes." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Welfare effects" ;
+    skos:scopeNote """Typical terms/outcome variables:
+Only use when gains and losses are assessed in a common metric or analysis. If gains and/or losses are measured in distinct metrics, classify these according to the outcome typology.""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000125> a skos:Concept ;
+    skos:altLabel "compliance" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000004> ;
+    skos:definition "Policy uptake for different policy types will be measured in different formats. E.g. for a subsidy scheme this can be amounts of subsidies payed, applications for subsidies, allocation etc., for a carbon trading schemes this can be the activities in allowance auctions, secondary trading volumes, subscriptions for free allowances, trading prices, use of exemptions etc., for other policies it might be compliance or many other dimensions. It also includes institutional and governance outcomes, such as administrative capacity, compliance and enforcement, policy coordination, and stakeholder participation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Policy uptake" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000128> a skos:Concept ;
+    skos:altLabel "acceptance",
+        "awareness",
+        "support",
+        "willingness to pay" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000004> ;
+    skos:definition "Attitudes towards everything but the policy itself. It includes attitudes towards politics, technologies, behaviours, etc. It also includes beliefs, e.g. about climate change, social norms, etc. It can also include measures of trust in policy making, policy makers, governments and other stakeholders as well as knowledge, awareness, risk perception, and intentions." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Attitudes" ;
+    skos:scopeNote """Typical terms/outcome variables: attitude, support, willingness to pay, acceptance, awareness, perception, stance
+Do not use when: Attitudes towards the policy are studied (->Public support)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000138> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000006> ;
+    skos:definition "The occurrence of death as a health outcome, classified by cause, age group, and population to characterise the fatal burden of disease." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Mortality" ;
+    skos:scopeNote """Typical terms/outcome variables:
+Do not use when:""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000139> a skos:Concept ;
+    skos:altLabel "CMNN diseases",
+        "Communicable diseases",
+        "Infectious diseases",
+        "Nutritional diseases" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000006> ;
+    skos:definition "The broad category of diseases caused by infectious agents or related to maternal, neonatal, and nutritional conditions, as defined in the GBD cause hierarchy." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Communicable, maternal, neonatal, and nutritional diseases" ;
+    skos:scopeNote "Typical terms/outcome variables: enteric infections, diarrheal diseases, cholera, salmonella, typhoid, paratyphoid, sexually transmitted infections, HIV, AIDS, maternal disorders, neonatal disorder, malaria, trypanosomiasis, chagas disease, chikungunya, cystic echinococcosis, cysticerosis, dengue, ebola, trematodiases, Guinea worm disease, intestinal nematode infections, leishmaniasis, leprosy, leptospirosis, lymphatic filariasis, onchocerciasis, rabies, schistosomiasis, trachoma, yellow fever, zika, nutritional deficiencies, respiratory infections, tuberculosis, COVID-19, otitis media, hepatitis, diphtheria, encephalitis, lyme disease, measles, meningitis, pertussis, tetanus, varicella and herpes zoster" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000140> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000006> ;
+    skos:definition "Chronic, non-infectious diseases of long duration including cardiovascular, respiratory, metabolic, neurological, and neoplastic conditions." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Non-communicable diseases" ;
+    skos:scopeNote """Typical terms/outcome variables: cardiovascular diseases, aortic aneurysum, atrial fibrillation and flutter, cariomyopathy, myocarditis, endocarditis, hypertensive heart disease, peripheral arterial disease, valvular heart disease, ischemic heart disease, pulmonary arterial hypertension, rheumatic heart disease, stroke, chronic respiratory diseases, allergic rhinitis, asthma, chronic obstructive pulmonary disease, lung disease, pulmonary sarcoidosis, pneumoconiosis, diabetes, kidney diseases, glomerulonephritis, kidney disfunction, digestive diseases, appendicitis, cirrhosis, chronic liver diseases, gallbladder, biliary diseases, inflammatory bowel diseases, inguinal, femoral, and abdominal hernia, pancreatitis, paralytic ileus, intestinal obstruction, upper digestive system diseases, vascular intestinal disorders, mental disorders, anxiety disorder, attention-deficit/hyperactivity disorder, autism spectrum disorder, bipolar disorder, conduct disorder, depressive disorder, eating disorder, idiopathic developmental intellectual disability, post-traumatic stress disorder (PTSD), schizophrenia, musculoskeletal disorder, neoplasm, cancer, neurological disorders, sense organ diseases, skin diseases, subcutaneous diseases, substance use disorders
+Do not use when:""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000141> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000006> ;
+    skos:definition "Physical harm to the body resulting from external causes, including unintentional injuries, self-harm, interpersonal violence, and conflict." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Injuries" ;
+    skos:scopeNote """Typical terms/outcome variables:
+Do not use when:""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000142> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000006> ;
+    skos:definition "Self-reported or subjective measures of well-being, including measures of life satisfaction, happiness, etc." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Subjective well-being" ;
+    skos:scopeNote "Typical terms/outcome variables: life satisfaction, happiness" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000149> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "Economic outcomes not fitting any of the specified sub-categories" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "other economic outcome" ;
+    skos:scopeNote "If you identify an economic outcome not fitting any of the specified sub-categories, please use this label and discuss with other coders" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000150> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000001> ;
+    skos:definition "Environmental outcome not fitting any of the specified sub-categories" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "other environmental outcome" ;
+    skos:scopeNote "If you identify an environmental outcome not fitting any of the specified sub-categories, please use this label and discuss with other coders" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000151> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000003> ;
+    skos:definition "Social outcome not fitting any of the specified sub-categories" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "other social outcome" ;
+    skos:scopeNote "If you identify an social outcome not fitting any of the specified sub-categories, please use this label and discuss with other coders" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000152> a skos:Concept ;
+    skos:definition "policy outcome not fitting any of the specified categories" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "other outcome" ;
+    skos:scopeNote "If you identify a policy outcome not fitting any o the specified categories, use this label and discuss with other coders" .
+
+<https://wwcs.science/vocab/sector/WWCS000129> a skos:Concept ;
+    skos:definition "Emissions from the combustion of fuels by producers of electricity and heat for the public. Typically includes emissions from coal, gas and oil-fired power stations." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Power" .
+
+<https://wwcs.science/vocab/sector/WWCS000130> a skos:Concept ;
+    skos:definition "Emissions from industrial, manufacturing and (non-fossil) mining facilities. This includes combustion emissions associated with the production of on-site electricity and heat for own use. It also includes industrial process emissions associated with the manufacture of materials, such as emissions from cement kilns and iron reduction. It also includes fluorinated gas emissions, which are manufactured for industrial as well as commercial purposes (e.g. as insulators, refrigerants, etc.)." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Industry" .
+
+<https://wwcs.science/vocab/sector/WWCS000131> a skos:Concept ;
+    skos:definition "Emissions from the combustion of fuels for land, air and marine transportation. It includes emissions from cars, vans, lorries, motorbikes, scooters, airplanes, ships and other vehicles. It can include both domestic and international forms of transportation." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Transport" .
+
+<https://wwcs.science/vocab/sector/WWCS000132> a skos:Concept ;
+    skos:definition "Emissions associated with the use of buildings. This includes the on-site generation of emissions (e.g. from oil/gas boilers, gas stoves and other heating or cooking fuels). It can also include the upstream (indirect) emissions associated with building electricity use, through appliances, lighting, and other energy services. Buildings cover both residential and commercial types." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Buildings" .
+
+<https://wwcs.science/vocab/sector/WWCS000133> a skos:Concept ;
+    skos:definition "The fugitive and combustion emissions associated with the extraction, processing, storage and transport of fuels to final use. It includes venting emissions on oil and gas infrastructure, coal mine methane, pipeline leaks, as well as the on-site combustion of fuels to power resource extraction infrastructure." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Fuel production" .
+
+<https://wwcs.science/vocab/sector/WWCS000135> a skos:Concept ;
+    skos:definition "Emissions from livestock, manure management, managed soils and fertiliser application. Major categories are methane emissions from ruminant livestock (cows, sheep, etc.), methane emissions from rice paddies, and nitrous oxide emissions from fertiliser application." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Agriculture" .
+
+<https://wwcs.science/vocab/sector/WWCS000136> a skos:Concept ;
+    skos:definition "Emissions and removals from carbon stocks associated with changes in land use types, such as transitions from forest land to pasture (deforestation); emissions and removals from changes in carbon stocks on land that stays in the same use category (e.g., forest land remaining forest land, cropland remaining cropland). Formally this is IPCC sector 4." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Land Use, Land Use Change and Forestry" .
+
+<https://wwcs.science/vocab/sector/WWCS000137> a skos:Concept ;
+    skos:definition "Emissions from the decomposition or treatment of solid and liquid wastes. Typically includes emissions from waste incineration, from landfill sites, or sewage treatment plants." ;
+    skos:inScheme <https://wwcs.science/vocab/sector> ;
+    skos:prefLabel "Waste" .
+
+<https://wwcs.science/vocab/inclusion> a skos:ConceptScheme ;
+    dct:description "Inclusion in the WWCS Evidence Bank (first version)" ;
+    dct:title "Inclusion" ;
+    skos:hasTopConcept <https://wwcs.science/vocab/inclusion/WWCS000155>,
+        <https://wwcs.science/vocab/inclusion/WWCS000156> ;
+    skos:scopeNote "For simplicity we only have an exclude button, for studies that do not meet our inclusion criteria. " .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000067> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Overarching government rules on how sectors and actors interact." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000068> ;
+    skos:prefLabel "Framework regulation" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000009> a skos:Concept ;
+    skos:altLabel "Air pollution",
+        "pollution",
+        "smog" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000113> ;
+    skos:definition "Changes in the concentration of air pollutants and in ambient air quality, such as reductions in particulate matter (e.g. pm2.5), NOx or SO2." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Air Quality" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000006> ;
+    skos:scopeNote """Typical terms/outcome variables: air pollution, dust, exhaust, smoke, smoke fog, smog, ozone, particulates, particulate matter (PM), PM10, PM2.5, PM1, PM.10, aerosol, sulfur dioxide, carbon monoxide (CO), and nitrogen dioxide
+Do not use when: health outcomes of air pollution are studied (-> Social outcome/Human health and well-being)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000011> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000113> ;
+    skos:definition "The displacement of emissions to other regions or countries as a result of the policy. This can result from the displacement of production or changes in trade patterns. Emission leakage is measured in terms of GHG emissions." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Emission Leakage" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000017> ;
+    skos:scopeNote """If a study uses the term "leakage" to describe displacement of production, investments or changes in trade patterns, do not label as "Emission leakage".
+Typical terms/outcome variables: territorial emissions, domestic emissions, total emissions
+Do not use when: displacement of production/facilities or trade patterns are studied (->  Economic outcome/Trade and international relocation), changes in investment patterns are studied (->Economic outcome/Innovation and investment/investment and capital formation)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000017> a skos:Concept ;
+    skos:altLabel "export",
+        "import",
+        "leakage",
+        "trade balance" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "Changes in trade balances and in the international relocation of production and investment, closely related to emission leakage." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Trade and international relocation" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000011> ;
+    skos:scopeNote """Typical terms/outcome variables: outsourcing, relocation, trade balance, value chain, import, export
+Do not use when: emission outcomes are assessed (-> Environmental outcome/Energy, emissions and pollution/Emission Leakage)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000117> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000116> ;
+    skos:definition "Changes in the incidence and depth of poverty, including the number or share of people living below a poverty line." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Poverty" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000022> ;
+    skos:scopeNote "Typical terms/outcome variables: absolute poverty, relative poverty, levels rates, extreme poverty, moderate poverty" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000040> a skos:Concept ;
+    skos:definition "Agreed action by governments with other parties, domestic or inter-/transnational." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000104>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000105> ;
+    skos:prefLabel "Agreements" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000052> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Systems enabling emitters or market participants to trade emission units, certificates or obligations, imposed under a cap, target or baseline that constrains overall emissions or sets a minimum threshold of energy savings or renewable energy deployment." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000053>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000054> ;
+    skos:prefLabel "Trading scheme" ;
+    skos:scopeNote """Boundary rules: Tradable units exist -> Trading scheme. No trading -> Quotas or Standards. Code level 3 if specified.
+Examples (included): EU ETS; renewable energy certificates; white certificates.
+Ambiguous cases: Voluntary offsetting market (-> Standards for GHG off-sets).
+Typical terms: emissions trading; ETS; cap-and-trade; tradable permits; certificates; white certificates; RECs""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000101> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000039> ;
+    skos:definition "The establishment of governance procedures for enforcing policies and monitoring, reporting, and verification." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000100>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000103> ;
+    skos:prefLabel "Governance" ;
+    skos:scopeNote """Boundary rules: Compliance-focused procedures, government administration -> here. Advisory/coordination bodies -> Institutions. Mandatory corporate disclosure rules -> Regulation on accounting and reporting.
+Examples (included): Inspection regime for energy performance certificates; compliance verification of ETS emissions reports.
+Ambiguous cases: A regulation that includes its own penalty regime: code the regulation; add Enforcement only if the paper evaluates variation in enforcement intensity.
+Typical terms: compliance; enforcement; MRV; inspection; verification; oversight""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000020> a skos:Concept ;
+    skos:altLabel "Job",
+        "Job creation",
+        "Job loss",
+        "Labor market",
+        "Unemployment",
+        "Wage" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "The impact of the policy on jobs and the labour market, including employment, unemployment and wages." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Employment & labour market" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000003>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000022> ;
+    skos:scopeNote """Typical terms/outcome variables: employment, unemployment, wage, hours worked, job creation, job loss, job cut
+Do not use when: distributional impacts of income are assessed (->Social Outcome/Equity and distribution/Income distribution)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000022> a skos:Concept ;
+    skos:altLabel "Distribution",
+        "distributional impact",
+        "equity" ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000116> ;
+    skos:definition "Changes in the distribution of income across households, domestically and internationally." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:prefLabel "Income distribution" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000020>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000117> ;
+    skos:scopeNote """Typical terms/outcome variables: Inequality, distributional incidence/burden/impacts, income distribution, wealth distribution
+Do not use when: poverty is studied (->Poverty), overall incomes or job creation/loss are studied (->Economic outcome/Employment and labour market)""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000122> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "Outcomes related to the economic efficiency of policies and their effects on economic welfare." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000015>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000123> ;
+    skos:prefLabel "Policy efficiency and welfare effects" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000124> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "Outcomes related to economic output and to the efficiency with which inputs are converted into outputs." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000014>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000016> ;
+    skos:prefLabel "Output and productivity" ;
+    skos:scopeNote "Profits of firms, sectors, etc. can be included here" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000039> a skos:Concept ;
+    skos:definition "Governmental institutions or plans that direct or coordinate action on climate change mitigation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000091>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000095>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000101> ;
+    skos:prefLabel "Governance, strategies and targets" ;
+    skos:scopeNote """Boundary rules: Test: does the measure create a rule for third parties (-> Regulatory), a price/transfer (-> Economic), information provision to the public (-> Information) or a negotiated deal (-> Agreements)? If none, and it is a body, plan, target or oversight procedure -> here.
+Examples (included): Climate framework law that sets targets and a committee; national mitigation strategy; creation of a climate ministry.
+Ambiguous cases: A climate act that sets targets, creates a committee AND introduces carbon budgets: code each element (Binding targets; Expert advice; Performance reviews) if evaluated separately; otherwise code the element the paper evaluates.
+Typical terms: governance; institutional framework; climate act; climate law; strategy; roadmap; target; plan""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000091> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000039> ;
+    skos:definition "The establishment of government plans and strategies to direct climate action." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000092>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000093>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000094> ;
+    skos:prefLabel "Planning" ;
+    skos:scopeNote """Boundary rules: Level 3 siblings: legally enshrined targets (Binding) vs. declared targets (Non-binding) vs. packages of measures (Strategies). If a plan contains targets and measures, code Strategies and the target type if the paper evaluates the targets.
+Examples (included): National climate plan; carbon budget law; sector roadmap.
+Ambiguous cases: NDC submission: Non-binding targets unless domestic law enshrines them.
+Typical terms: plan; strategy; roadmap; target; pathway; NDC; long-term low-emission development strategy""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000004> a skos:Concept ;
+    skos:definition "Changes in attitudes to policies, the uptake of policies and public support for policy making." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000034>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000125>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000128> ;
+    skos:prefLabel "Policy uptake and support" ;
+    skos:scopeNote "Strictly speaking policy uptake and support are not outcomes of a policy. Still these are regularly evaluated in ex-post policy evaluations and should therefore be captured here. " .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000115> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000001> ;
+    skos:definition "Outcomes related to the diversity of species and ecosystems, and to the provision of ecosystem services." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000008>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000012>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000013> ;
+    skos:prefLabel "Biodiversity and ecosystems" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000119> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000003> ;
+    skos:definition "Changes in the security of supply for key resources, including water, energy and food." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000023>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000024>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000120> ;
+    skos:prefLabel "Resource security" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000121> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000002> ;
+    skos:definition "Outcomes related to the development, deployment and retirement of technologies and to investment and capital formation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000026>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000027>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000029> ;
+    skos:prefLabel "Innovation and investment" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000038> a skos:Concept ;
+    skos:definition "The collection or provision of information, education and training by governments." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000085>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000086>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000087>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000088> ;
+    skos:prefLabel "Information instruments" ;
+    skos:scopeNote """Boundary rules: No mandatory obligation (-> Regulatory), no direct financial transfer (-> Economic). Mandatory labels are Standards; voluntary labels and nudges here.
+Examples (included): Campaigns; energy audits; training programmes; inventories.
+Ambiguous cases: Voluntary eco-labels run by government: here (Public information) unless harmonised as standard.
+Typical terms: information; awareness; education; training; labelling; nudge; feedback; advice""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000057> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Direct government investments and spending in mitigation-related assets, infrastructure, projects, research or its own procurement." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000059>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000060>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000061>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000153> ;
+    skos:prefLabel "Direct investment" ;
+    skos:scopeNote "BOUNDARY RULES: Government owns/commissions the asset or project -> Direct investment. Government pays others to change behaviour (households, firms) -> Subsidy. Government lends -> Loans. TYPICAL TERMS : public investment; government spending; capital expenditure; public funding; green public investment; stimulus; public procurement (-> sub-category)" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000069> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Mandatory government environmental or efficiency standards for products, production, processes or activities." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000070>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000071>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000081>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000084> ;
+    skos:prefLabel "Standards" ;
+    skos:scopeNote """Boundary rules: Level 3 order of tests: per-unit performance (Intensity/performance) vs. absolute product limit (Product specification) vs. process (Production) vs. harmonised labels (Standardization) vs. offset criteria.
+Examples (included): Fuel efficiency standards; building energy codes; minimum efficiency for appliances.
+Ambiguous cases: Building codes: Product specification standards (absolute limits) unless defined per m2 (-> Intensity/performance).
+Typical terms: standard; minimum standard; code; regulation; requirement; limit """ .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000075> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000037> ;
+    skos:definition "Government rules on how markets are structured, how they function, and who can access them, e.g. electricity market rules. " ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000076>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000077>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000078>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000079> ;
+    skos:prefLabel "Market regulation" ;
+    skos:scopeNote """Boundary rules: This category does not target the effects of carbon and tradable quotas markets. Level 3 siblings: who (Market access regulation); how structured (Market design); prices (Price controls); transaction rules (Regulation of transactions).
+Examples (included): Grid access rules; electricity market reform; price caps; rules on power purchase agreements.
+Ambiguous cases: Liberalisation/unbundling studies: Market design.
+Typical terms: market regulation; liberalisation; unbundling; market reform; regulatory regime""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000095> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000039> ;
+    skos:definition "The establishment of government bodies and procedures that institutionalise climate-relevant information, advice and coordination." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000096>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000097>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000098>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000099> ;
+    skos:prefLabel "Institutions" ;
+    skos:scopeNote """Boundary rules: Level 3 siblings are distinguished by function: external advice (Expert advice) > assessing government performance (Performance reviews) > cross-ministry integration (Policy coordination) > formal stakeholder input (Stakeholder engagement). Code the function the paper evaluates.
+Examples (included): Climate change committee; interministerial climate cabinet; permanent stakeholder council.
+Ambiguous cases: Multi-function bodies (e.g. a committee that advises and reviews): code both level 3 categories.
+Typical terms: institution; committee; council; commission; agency; independent body; climate ministry""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000001> a skos:Concept ;
+    skos:definition "Outcomes related to the state of the natural environment, including greenhouse gas emissions and sinks, energy and fossil fuel use, air quality, biodiversity and ecosystems, and the use of natural resources." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000035>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000113>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000115>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000150> ;
+    skos:prefLabel "Environmental Outcome" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000035> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000001> ;
+    skos:definition "Changes in the use and extraction of natural resources, including water and land use and waste generation." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000109>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000110>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000111>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000112> ;
+    skos:prefLabel "Resource use" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000116> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000003> ;
+    skos:definition "Outcomes related to the fairness with which the costs and benefits of the policy are distributed across individuals, groups and regions." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000022>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000032>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000033>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000117> ;
+    skos:prefLabel "Equity and distribution" .
+
+<https://wwcs.science/vocab/jurisdiction> a skos:ConceptScheme ;
+    dct:description "Country or supra-national organisation where the policy is applied" ;
+    dct:title "Jurisdiction" ;
+    skos:hasTopConcept <https://wwcs.science/vocab/jurisdiction/WWCS000143>,
+        <https://wwcs.science/vocab/jurisdiction/WWCS000144>,
+        <https://wwcs.science/vocab/jurisdiction/WWCS000145>,
+        <https://wwcs.science/vocab/jurisdiction/WWCS000146>,
+        <https://wwcs.science/vocab/jurisdiction/WWCS000147>,
+        <https://wwcs.science/vocab/jurisdiction/WWCS000148> .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000041> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Government support that lowers consumer or producer costs of adopting low emissions products or activities, including grants, price support and targeted tax relief." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000042>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000043>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000044>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000045>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000154> ;
+    skos:prefLabel "Subsidy" ;
+    skos:scopeNote """Boundary rules: Level-2 code only when sub-type is not given. Level 3 sub-types are mutually exclusive in the order: Feebate > Feed-in Tariff > Contract for difference > Subsidy, compensation or allowance > Removal of subsidy.
+Examples (included): Heat pump grants; EV tax credits; solar rebates.
+Ambiguous cases: Tax relief (code Subsidy; use 'Tax' only for charges).
+Typical terms: grant; rebate; subsidy; tax credit; tax exemption; incentive; bonus; voucher; cash transfer; purchase premium (EV)
+Notes: Prefer level 3.""" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000046> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_instruments/WWCS000036> ;
+    skos:definition "Compulsory payments to governments levied on environmentally relevant products or activities (e.g. fuel use, electricity, road use, emissions)." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000047>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000048>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000049>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000050>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000051> ;
+    skos:prefLabel "Tax" ;
+    skos:scopeNote """Boundary rules: Level-2 code only when type is not given. If it is a service charge -> Charges. If linked to border -> Tariff.
+Examples (included): Carbon tax; fuel duty; vehicle tax; landfill tax.
+Ambiguous cases: Exemption from taxes (-> Subsidy).
+Typical terms: tax; levy; duty; excise; surcharge; eco-tax; green tax; environmental tax; fiscal instrument
+Notes: Prefer level 3.""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000113> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000001> ;
+    skos:definition "Outcomes related to energy use, greenhouse gas emissions and sinks, fossil fuel use, air quality and emission leakage." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000007>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000009>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000011>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000030>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000114> ;
+    skos:prefLabel "Energy, emissions and pollution" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000003> a skos:Concept ;
+    skos:definition "Outcomes related to the well-being of individuals and communities, including human health and well-being, equity and distribution, access and affordability, education, and security of energy, water and food supplies." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000006>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000116>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000118>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000119>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000151> ;
+    skos:prefLabel "Social Outcome" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000020> .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000006> a skos:Concept ;
+    skos:broader <https://wwcs.science/vocab/policy_outcome/WWCS000003> ;
+    skos:definition "Outcomes related to the physical and mental health and well-being of individuals and populations. (Organised according to the Global Burden of Disease (GBD) cause hierarchy.)" ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000138>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000139>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000140>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000141>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000142> ;
+    skos:prefLabel "Human Health and well-being" ;
+    skos:related <https://wwcs.science/vocab/policy_outcome/WWCS000009> .
+
+<https://wwcs.science/vocab/sector> a skos:ConceptScheme ;
+    dct:description "Policies are applied in different emission sectors. These are defined according to the IPCC sector definitions." ;
+    dct:title "Emission Sector" ;
+    skos:hasTopConcept <https://wwcs.science/vocab/sector/WWCS000129>,
+        <https://wwcs.science/vocab/sector/WWCS000130>,
+        <https://wwcs.science/vocab/sector/WWCS000131>,
+        <https://wwcs.science/vocab/sector/WWCS000132>,
+        <https://wwcs.science/vocab/sector/WWCS000133>,
+        <https://wwcs.science/vocab/sector/WWCS000135>,
+        <https://wwcs.science/vocab/sector/WWCS000136>,
+        <https://wwcs.science/vocab/sector/WWCS000137> .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000037> a skos:Concept ;
+    skos:definition "Government imposed rules that bind other actors to do, or not do, certain things." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000067>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000069>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000072>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000073>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000074>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000075>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000080>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000082> ;
+    skos:prefLabel "Regulatory instruments" ;
+    skos:scopeNote """Boundary rules: Test: is there a legal duty or prohibition on target actors? Yes -> here. Payment/price change only -> Economic. Voluntary -> Agreements or Information.
+Examples (included): Bans; standards; quotas; reporting duties; zoning.
+Ambiguous cases: Tradable quotas: Quotas plus Trading scheme.
+Typical terms: regulation; mandate; standard; ban; requirement; command-and-control
+Notes: Choose level 2 first; then level 3.""" .
+
+<https://wwcs.science/vocab/policy_outcome/WWCS000002> a skos:Concept ;
+    skos:altLabel "Welfare" ;
+    skos:definition "Outcomes related to economic production and productivity, prices and trade, employment, investment and innovation, policy efficiency and welfare, and financial markets." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_outcome> ;
+    skos:narrower <https://wwcs.science/vocab/policy_outcome/WWCS000017>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000018>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000019>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000020>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000121>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000122>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000124>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000149> ;
+    skos:prefLabel "Economic Outcome" ;
+    skos:scopeNote "Typically measured on the level of firms, sectors, or economies" .
+
+<https://wwcs.science/vocab/policy_instruments/WWCS000036> a skos:Concept ;
+    skos:definition "Government spends money on mitigation action, or sets economic incentives to promote it." ;
+    skos:inScheme <https://wwcs.science/vocab/policy_instruments> ;
+    skos:narrower <https://wwcs.science/vocab/policy_instruments/WWCS000041>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000046>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000052>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000056>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000057>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000062>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000063>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000064>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000065>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000066> ;
+    skos:prefLabel "Economic instruments" ;
+    skos:scopeNote "BOUNDARY RULES: Distinguish from Regulatory by the absence of a legal prohibition/obligation: economic instruments change prices or provide funds; regulation sets legal requirements. Distinguish from Information by presence of financial transfer or price signal. TYPICAL TERMS : economic instrument; market-based instrument; fiscal instrument; financial incentive; price-based instrument; carbon pricing" .
+
+<https://wwcs.science/vocab/policy_outcome> a skos:ConceptScheme ;
+    dct:title "Policy Outcome" ;
+    skos:hasTopConcept <https://wwcs.science/vocab/policy_outcome/WWCS000001>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000002>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000003>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000004>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000025>,
+        <https://wwcs.science/vocab/policy_outcome/WWCS000152> .
+
+<https://wwcs.science/vocab/policy_instruments> a skos:ConceptScheme ;
+    dct:title "Policy Instrument" ;
+    skos:hasTopConcept <https://wwcs.science/vocab/policy_instruments/WWCS000036>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000037>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000038>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000039>,
+        <https://wwcs.science/vocab/policy_instruments/WWCS000040> .
+
