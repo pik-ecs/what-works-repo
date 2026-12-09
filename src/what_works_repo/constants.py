@@ -1,3 +1,4 @@
+import uuid
 from pathlib import Path
 
 BATCH_DIR = Path("data/processed/batches")
@@ -30,3 +31,13 @@ CORPUS_SCORING_DIR = DEET_DIR / "corpus_scoring"
 SCORING_PROMPT = CORPUS_SCORING_DIR / "scoring_prompt.md"
 SCORING_CONFIG = CORPUS_SCORING_DIR / "default_extraction_config.yaml"
 ZOTERO_SORT_REPORT = Path("data/processed/zotero_bucket_sort.csv")
+
+# WWCS taxonomy published at vocab.evidence-repository.org, imported as a NACSOS
+# annotation scheme (see nacsos_rw/import_taxonomy.py). Downloaded vocabularies and the
+# concept-to-label mappings are git-tracked in TAXONOMY_DIR, one pair per version.
+TAXONOMY_DIR = Path("config/taxonomy")
+VOCAB_BASE_URL = "https://vocab.evidence-repository.org/published"
+VOCAB_PROJECT_ID = "019fcc08-6ca7-7491-b0fd-216703e72cd7"
+VOCAB_LATEST = "latest"
+# Fixed namespace for deriving NACSOS scheme ids; changing it orphans imported schemes.
+TAXONOMY_ID_NAMESPACE = uuid.UUID("6077ca8d-f9ea-5d4e-b263-f2fff2818796")
