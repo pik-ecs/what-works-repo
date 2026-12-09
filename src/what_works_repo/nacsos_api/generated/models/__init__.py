@@ -8,6 +8,13 @@ from .academic_item_model import AcademicItemModel
 from .academic_item_model_meta_type_0 import AcademicItemModelMetaType0
 from .affiliation_model import AffiliationModel
 from .annotation_filter import AnnotationFilter
+from .annotation_model import AnnotationModel
+from .annotation_scheme_label import AnnotationSchemeLabel
+from .annotation_scheme_label_choice import AnnotationSchemeLabelChoice
+from .annotation_scheme_label_choice_flat import AnnotationSchemeLabelChoiceFlat
+from .annotation_scheme_label_kind import AnnotationSchemeLabelKind
+from .annotation_scheme_model import AnnotationSchemeModel
+from .annotation_scheme_model_flat import AnnotationSchemeModelFlat
 from .assignment_config_legacy import AssignmentConfigLegacy
 from .assignment_config_legacy_legacy import AssignmentConfigLegacyLegacy
 from .assignment_config_priority import AssignmentConfigPriority
@@ -37,6 +44,8 @@ from .field_filter import FieldFilter
 from .field_filter_field import FieldFilterField
 from .field_filters import FieldFilters
 from .field_filters_field import FieldFiltersField
+from .flattened_annotation_scheme_label import FlattenedAnnotationSchemeLabel
+from .flattened_annotation_scheme_label_kind import FlattenedAnnotationSchemeLabelKind
 from .full_lexis_nexis_item_model import FullLexisNexisItemModel
 from .generic_item_model import GenericItemModel
 from .generic_item_model_meta import GenericItemModelMeta
@@ -104,6 +113,13 @@ __all__ = (
     "AcademicItemModelMetaType0",
     "AffiliationModel",
     "AnnotationFilter",
+    "AnnotationModel",
+    "AnnotationSchemeLabel",
+    "AnnotationSchemeLabelChoice",
+    "AnnotationSchemeLabelChoiceFlat",
+    "AnnotationSchemeLabelKind",
+    "AnnotationSchemeModel",
+    "AnnotationSchemeModelFlat",
     "AssignmentConfigLegacy",
     "AssignmentConfigLegacyLegacy",
     "AssignmentConfigPriority",
@@ -133,6 +149,8 @@ __all__ = (
     "FieldFilterField",
     "FieldFilters",
     "FieldFiltersField",
+    "FlattenedAnnotationSchemeLabel",
+    "FlattenedAnnotationSchemeLabelKind",
     "FullLexisNexisItemModel",
     "GenericItemModel",
     "GenericItemModelMeta",

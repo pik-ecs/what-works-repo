@@ -18,6 +18,10 @@ paths:
   - /api/annotations/config/scopes/bulk-add/
   - /api/annotations/bot/scopes
   - /api/annotations/config/items/
+  - /api/annotations/config/scopes/{scheme_id}
+  - /api/annotations/schemes/definition/
+  - /api/annotations/schemes/definition/{annotation_scheme_id}
+  - /api/annotations/schemes/list
   - /api/imports/import
   - /api/imports/import/{import_id}
   - /api/imports/import/{import_id}/revisions
