@@ -6,7 +6,7 @@ def taxonomy_target(wildcards):
     current = TaxonomyBatch.current()
     if current.number == 0:
         current = current.next
-    return str(current.item_ids)
+    return str(current.scope_ids)
 
 
 rule taxonomy:
@@ -41,3 +41,13 @@ rule taxonomy_resolve_items:
         f"{TAXONOMY_BATCH_DIR}/batch_{{n}}/item_ids.csv",
     shell:
         "uv run python src/what_works_repo/nacsos_rw/resolve_items.py {wildcards.n}"
+
+
+rule taxonomy_push_assignments:
+    """Create one NACSOS assignment scope per group, prompting before any write."""
+    input:
+        ancient(f"{TAXONOMY_BATCH_DIR}/batch_{{n}}/item_ids.csv"),
+    output:
+        f"{TAXONOMY_BATCH_DIR}/batch_{{n}}/assignment_scope_ids.json",
+    shell:
+        "uv run python src/what_works_repo/nacsos_rw/push_assignments.py {wildcards.n}"

@@ -39,19 +39,11 @@ def _positive_int(text: str) -> bool:
 
 def project_usernames() -> dict[str, str]:
     """Username -> display label for the human members of the NACSOS project."""
-    from what_works_repo.nacsos_api import call
-    from what_works_repo.nacsos_api.generated.api.users.get_project_users_api_users_list_project_project_id_get import (  # noqa: E501
-        sync as get_project_users,
-    )
-    from what_works_repo.settings import settings
+    from what_works_repo.nacsos_api.ops import project_members
 
-    users = call(get_project_users, project_id=settings.nacsos.project_id) or []
     return {
-        user.username: f"{user.username} ({user.full_name})"
-        if user.full_name
-        else user.username
-        for user in sorted(users, key=lambda u: u.username or "")
-        if user.username and user.username != settings.nacsos.deet_username
+        name: f"{name} ({user.full_name})" if user.full_name else name
+        for name, user in project_members().items()
     }
 
 

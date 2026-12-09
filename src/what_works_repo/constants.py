@@ -45,5 +45,6 @@ TAXONOMY_DIR = Path("config/taxonomy")
 VOCAB_BASE_URL = "https://vocab.evidence-repository.org/published"
 VOCAB_PROJECT_ID = "019fcc08-6ca7-7491-b0fd-216703e72cd7"
 VOCAB_LATEST = "latest"
-# Fixed namespace for deriving NACSOS scheme ids; changing it orphans imported schemes.
+# Fixed namespace for deriving NACSOS scheme and taxonomy assignment scope ids;
+# changing it orphans the imported schemes and pushed scopes.
 TAXONOMY_ID_NAMESPACE = uuid.UUID("6077ca8d-f9ea-5d4e-b263-f2fff2818796")

@@ -15,12 +15,16 @@ from what_works_repo.nacsos_api.generated.api.export.get_export_label_options_ap
 from what_works_repo.nacsos_api.generated.api.search.nql_query_api_search_nql_query_post import (  # noqa: E501
     sync as nql_query,
 )
+from what_works_repo.nacsos_api.generated.api.users.get_project_users_api_users_list_project_project_id_get import (  # noqa: E501
+    sync as get_project_users,
+)
 from what_works_repo.nacsos_api.generated.models import (
     AssignmentCounts,
     ExportRequest,
     ExportTypeEnum,
     FieldFilters,
     LabelOptions,
+    UserBaseModel,
 )
 from what_works_repo.nacsos_api.generated.models.field_filters_field import (
     FieldFiltersField,
@@ -129,3 +133,13 @@ def nql_items(
             f"NQL {field.value} lookup: {min(start + chunk, len(values))}/{len(values)}"
         )
     return rows
+
+
+def project_members() -> dict[str, UserBaseModel]:
+    """Username -> user for the human members of the project (DEET bot excluded)."""
+    users = call(get_project_users, project_id=settings.nacsos.project_id) or []
+    return {
+        user.username: user
+        for user in sorted(users, key=lambda u: u.username or "")
+        if user.username and user.username != settings.nacsos.deet_username
+    }

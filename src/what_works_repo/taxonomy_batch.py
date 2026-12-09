@@ -1,6 +1,7 @@
 """Taxonomy annotation batches: the committed batch spec and its file layout."""
 
 import re
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from what_works_repo.constants import (
     BUCKET_LABELS,
     TAXONOMY_BATCH_CONFIG_DIR,
     TAXONOMY_BATCH_DIR,
+    TAXONOMY_ID_NAMESPACE,
 )
 from what_works_repo.layout import Layout
 
@@ -79,6 +81,15 @@ class TaxonomyBatch(Layout):
     def item_ids(self) -> Path:
         """NACSOS item id of each sampled document: scopus_id, item_id, matched_by."""
         return self.dir / "item_ids.csv"
+
+    def scope_id(self, group: int) -> str:
+        """Deterministic NACSOS assignment scope id of one annotator group."""
+        from what_works_repo.settings import settings
+
+        name = (
+            f"{settings.nacsos.project_id}/taxonomy_batch/{self.number}/group/{group}"
+        )
+        return str(uuid.uuid5(TAXONOMY_ID_NAMESPACE, name))
 
     @classmethod
     def existing(cls) -> list["TaxonomyBatch"]:

@@ -16,15 +16,17 @@ Documents that remain unmatched after the import fail the run.
 
 import csv
 import json
-import sys
 from collections import defaultdict
 from typing import Annotated
 
 import typer
+from rich import box
+from rich.console import Group
+from rich.table import Table
 
+from what_works_repo.confirm import confirm_or_stop
 from what_works_repo.constants import BATCH_DIR
 from what_works_repo.logging import logger
-from what_works_repo.settings import settings
 from what_works_repo.taxonomy_batch import TaxonomyBatch
 from what_works_repo.zotero_export import ITEM_ID_MAP
 
@@ -131,25 +133,21 @@ def import_missing(batch: TaxonomyBatch, records: dict[str, dict]) -> None:
     )
 
 
-def confirm_import(records: dict[str, dict]) -> None:
-    """Ask before importing; without a terminal, stop with instructions."""
-    if not sys.stdin.isatty():
-        raise SystemExit(
-            f"{len(records)} sampled documents are absent from NACSOS and need "
-            f"importing. Run `uv run snakemake taxonomy` in a terminal to confirm."
-        )
-    from InquirerPy import inquirer
-
-    for sid, record in list(records.items())[:10]:
-        print(f"  {sid}  {(record.get('title') or '')[:70]}")
-    if len(records) > 10:
-        print(f"  ... and {len(records) - 10} more")
-    if not inquirer.confirm(
-        message=f"Import these {len(records)} documents into NACSOS project "
-        f"{settings.nacsos.project_id}?",
-        default=False,
-    ).execute():
-        raise SystemExit("Import declined; nothing written.")
+def confirm_import(batch: TaxonomyBatch, records: dict[str, dict]) -> None:
+    """Ask before importing the records into NACSOS."""
+    shown = list(records.items())[:10]
+    table = Table(box=box.SIMPLE_HEAD, pad_edge=False)
+    table.add_column("Scopus ID", no_wrap=True)
+    table.add_column("Title", no_wrap=True, overflow="ellipsis", max_width=70)
+    for sid, record in shown:
+        table.add_row(sid, record.get("title") or "")
+    if len(records) > len(shown):
+        table.caption = f"... and {len(records) - len(shown)} more"
+    confirm_or_stop(
+        f"Taxonomy batch {batch.number}: import into NACSOS",
+        Group(f"{len(records)} sampled documents are absent from NACSOS.", table),
+        f"Import {len(records)} documents into NACSOS?",
+    )
 
 
 def resolve(batch_n: int, dry_run: bool = False, verify: bool = True) -> None:
@@ -186,7 +184,7 @@ def resolve(batch_n: int, dry_run: bool = False, verify: bool = True) -> None:
         return
     if missing:
         to_import = {sid: records[sid] for sid in missing}
-        confirm_import(to_import)
+        confirm_import(batch, to_import)
         import_missing(batch, to_import)
         resolved |= {
             sid: (item_id, "doi")
