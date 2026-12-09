@@ -10,6 +10,7 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 dynamic = [
   "version",
@@ -19,6 +20,7 @@ dependencies = [
   "buscarpy>=0.0.2",
   "destiny-deet",
   "dvc[ssh]>=3.67.1",
+  "fetch-everything-robot",
   "httpx>=0.28.1",
   "loguru>=0.7.3",
   "matplotlib>=3.11.2",
@@ -46,8 +48,10 @@ scripts.wwcs = "what_works_repo.cli:app"
 
 [dependency-groups]
 dev = [
+  "pyproject-fmt>=2.27",
   "ruff>=0.16.4",
   "snakefmt>=2.0.3",
+  "ty>=0.0.95",
   "what-works-repo",
 ]
 
@@ -59,7 +63,9 @@ build.targets.wheel.packages = [
 
 [tool.uv]
 required-version = ">=0.13.6"
+override-dependencies = [ "packaging>=26.2" ]
 sources.destiny-deet = { git = "https://github.com/destiny-evidence/data-extraction-evaluation-toolkit.git", rev = "feature/465-decisions-backend" }
+sources.fetch-everything-robot = { git = "https://github.com/destiny-evidence/fetch-everything-robot" }
 sources.nacsos_data = [
   { git = "git+https://gitlab.pik-potsdam.de/mcc-apsis/nacsos/nacsos-data.git", tag = "v0.24.53" },
 ]
@@ -71,6 +77,7 @@ workspace.members = [
 
 [tool.ruff]
 extend-exclude = [
+  "deet_projects",                            # DEET-written project state and analysis scripts
   "src/what_works_repo/nacsos_api/generated", # vendored, regenerate via scripts/regen_nacsos_client.sh
 ]
 lint.select = [

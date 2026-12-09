@@ -1,5 +1,11 @@
 nacsos_api:
   base_url: "https://nacsos.pik-potsdam.de/nacsos-core"
+zotero:
+  library_type: "group"
+  library_id: "6741516"  # WWCS group on zotero.org
+  collection_key: "V3AME2WX"  # "Included after abstract screening"
+  mailto: "max.callaghan@pik-potsdam.de"
+  fer_chunk_size: 50
 nacsos:
   project_id: "767c2c75-7168-407c-834e-b91e2af2af1b"
   import_id: "b13e1067-c92a-45cd-b140-7bc1d21a8bce"

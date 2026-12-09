@@ -1,4 +1,5 @@
 import os
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -58,6 +59,49 @@ class NacsosApiSettings(BaseModel):
     timeout_seconds: int = 600
 
 
+class ZoteroSettings(BaseModel):
+    """Zotero library coordinates (non-secrets) and harvest knobs.
+
+    The personal API key comes from `zotero_api_key()`; it needs library
+    editing permission for attaching PDFs. Leave library_id empty to resolve
+    the personal library the key belongs to via /keys/current.
+    """
+
+    library_type: str = "user"
+    library_id: str = ""
+    collection_key: str = ""
+    mailto: str | None = None
+    fer_chunk_size: int = 50
+
+
+def zotero_api_key_file() -> Path:
+    """Per-user key file fallback for machines without fnox."""
+    config_home = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
+    return config_home / "zotero" / "api_key"
+
+
+def zotero_api_key() -> str:
+    """Resolve the API key: env var, then fnox, then the per-user file."""
+    key = os.environ.get("ZOTERO_API_KEY", "")
+    if not key:
+        proc = subprocess.run(
+            ["fnox", "get", "ZOTERO_API_KEY"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        key = proc.stdout.strip()
+    if not key and zotero_api_key_file().is_file():
+        key = zotero_api_key_file().read_text().strip()
+    if not key:
+        raise KeyError(
+            "No Zotero API key. Create one at https://www.zotero.org/settings/keys "
+            "with library editing permission and store it with `fnox set "
+            "ZOTERO_API_KEY` (or the ZOTERO_API_KEY env var on machines without fnox)."
+        )
+    return key
+
+
 class TransformerModel(BaseModel):
     name: str
     label: str
@@ -105,6 +149,7 @@ class Settings(BaseSettings):
 
     nacsos: NacsosSettings
     nacsos_api: NacsosApiSettings | None = None
+    zotero: ZoteroSettings = Field(default_factory=ZoteroSettings)
     ml: MLSettings
     sample_size: int = 20000
 
