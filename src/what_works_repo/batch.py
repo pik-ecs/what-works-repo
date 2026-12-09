@@ -8,27 +8,21 @@ if TYPE_CHECKING:
     import pandas as pd
 
 from what_works_repo.configurations import NextBatchConfig
-from what_works_repo.constants import BATCH_DIR, DEET_DIR
+from what_works_repo.constants import BATCH_DIR
+from what_works_repo.layout import Layout
 
 
 @dataclass(frozen=True)
-class Batch:
+class Batch(Layout):
     """Filesystem layout for a single processing batch.
 
     One source of truth for where a batch's resources live, shared by the
     Snakefile and the standalone scripts.
     """
 
-    number: int
-
-    # --- directories -------------------------------------------------------
-    @property
-    def dir(self) -> Path:
-        return BATCH_DIR / f"batch_{self.number}"
-
-    @property
-    def deet_dir(self) -> Path:
-        return DEET_DIR / f"batch_{self.number}"
+    root = BATCH_DIR
+    prefix = "batch"
+    deet_prefix = "batch"
 
     # --- data / control files ---------------------------------------------
     @property
@@ -36,21 +30,8 @@ class Batch:
         return self.dir / "items.jsonl"
 
     @property
-    def annotations(self) -> Path:
-        return self.dir / "annotations.csv"
-
-    @property
-    def original_annotations(self) -> Path:
-        """Per-annotator labels, before any resolution."""
-        return self.dir / "original_annotations.csv"
-
-    @property
     def imported(self) -> Path:
         return self.dir / "imported.txt"
-
-    @property
-    def scope_ids(self) -> Path:
-        return self.dir / "assignment_scope_ids.json"
 
     @property
     def model(self) -> Path:
@@ -68,10 +49,6 @@ class Batch:
     @property
     def prioritisation_report(self) -> Path:
         return self.prioritisation_dir / "report.json"
-
-    @property
-    def deet_config(self) -> Path:
-        return self.deet_dir / "project.yaml"
 
     @property
     def deet_annotation_config(self) -> Path:
