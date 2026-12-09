@@ -27,6 +27,7 @@ dependencies = [
   "optuna>=4",
   "pyarrow>=25.0.1",
   "pydantic-settings>=2.14.2",
+  "rdflib>=7.6",
   "rich>=15",
   "scikit-learn>=1.9",
   "snakemake>=9.24",
