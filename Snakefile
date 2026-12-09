@@ -19,6 +19,7 @@ def require_manual_step(output_path, instruction):
 
 
 include: "rules/inout.smk"
+include: "rules/taxonomy.smk"
 
 
 rule all:

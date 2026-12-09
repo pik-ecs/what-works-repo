@@ -8,7 +8,8 @@ The stages, and the files they read and write, are described in `docs/workflow.m
 ```bash
 uv sync
 uv run nacsos-login       # store your personal NACSOS API token (first run per token lifetime)
-uv run snakemake          # runs until a manual step is needed, then stops
+uv run snakemake inout    # screening: runs until a manual step is needed, then stops
+uv run snakemake taxonomy # taxonomy annotation batches, in the same way
 ```
 
 ## Data (DVC)

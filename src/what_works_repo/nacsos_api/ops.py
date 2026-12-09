@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from what_works_repo.logging import logger
 from what_works_repo.nacsos_api import NacsosApiError, call, get_client
 from what_works_repo.nacsos_api.generated.api.annotations.get_num_assignments_for_scope_api_annotations_annotate_scope_counts_assignment_scope_id_get import (  # noqa: E501
     sync as get_num_assignments_for_scope,
@@ -11,11 +12,18 @@ from what_works_repo.nacsos_api.generated.api.annotations.get_num_assignments_fo
 from what_works_repo.nacsos_api.generated.api.export.get_export_label_options_api_export_project_label_options_scheme_id_get import (  # noqa: E501
     sync as get_export_label_options,
 )
+from what_works_repo.nacsos_api.generated.api.search.nql_query_api_search_nql_query_post import (  # noqa: E501
+    sync as nql_query,
+)
 from what_works_repo.nacsos_api.generated.models import (
     AssignmentCounts,
     ExportRequest,
     ExportTypeEnum,
+    FieldFilters,
     LabelOptions,
+)
+from what_works_repo.nacsos_api.generated.models.field_filters_field import (
+    FieldFiltersField,
 )
 from what_works_repo.settings import settings
 
@@ -90,3 +98,34 @@ def export_annotations_jsonl(**body_kwargs: Any) -> list[dict]:
             f"JSONL export failed ({response.status_code}): {response.text[:300]}"
         )
     return [json.loads(line) for line in response.text.splitlines() if line]
+
+
+def nql_items(
+    field: FieldFiltersField, values: list[str], chunk: int = 100
+) -> list[dict[str, str | None]]:
+    """Items whose `field` (doi, item_id or openalex_id) is among `values`.
+
+    Returns item_id, scopus_id and doi of the matches only, one
+    request per `chunk` values.
+    """
+    rows: list[dict[str, str | None]] = []
+    for start in range(0, len(values), chunk):
+        part = values[start : start + chunk]
+        result = call(
+            nql_query,
+            body=FieldFilters(field=field, values=part),
+            page=1,
+            limit=len(part) * 2,
+        )
+        rows.extend(
+            {
+                "item_id": str(item.item_id),
+                "scopus_id": getattr(item, "scopus_id", None) or None,
+                "doi": getattr(item, "doi", None) or None,
+            }
+            for item in result.docs
+        )
+        logger.info(
+            f"NQL {field.value} lookup: {min(start + chunk, len(values))}/{len(values)}"
+        )
+    return rows

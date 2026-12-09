@@ -80,6 +80,7 @@ from .open_alex_solr_import_field import OpenAlexSolrImportField
 from .open_alex_solr_import_op import OpenAlexSolrImportOp
 from .open_alex_solr_import_params_type_0 import OpenAlexSolrImportParamsType0
 from .project_base_info import ProjectBaseInfo
+from .query_result import QueryResult
 from .referenced_tweet import ReferencedTweet
 from .referenced_tweet_type import ReferencedTweetType
 from .resolution_method import ResolutionMethod
@@ -185,6 +186,7 @@ __all__ = (
     "OpenAlexSolrImportOp",
     "OpenAlexSolrImportParamsType0",
     "ProjectBaseInfo",
+    "QueryResult",
     "ReferencedTweet",
     "ReferencedTweetType",
     "ResolutionMethod",

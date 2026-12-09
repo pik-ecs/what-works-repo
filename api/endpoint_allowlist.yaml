@@ -29,3 +29,4 @@ paths:
   - /api/pipes/artefacts/files/upload
   - /api/item/info/{item_id}
   - /api/project/items/{item_type}/list/{page}/{page_size}
+  - /api/search/nql/query

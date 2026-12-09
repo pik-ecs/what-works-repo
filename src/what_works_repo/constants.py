@@ -31,6 +31,12 @@ CORPUS_SCORING_DIR = DEET_DIR / "corpus_scoring"
 SCORING_PROMPT = CORPUS_SCORING_DIR / "scoring_prompt.md"
 SCORING_CONFIG = CORPUS_SCORING_DIR / "default_extraction_config.yaml"
 ZOTERO_SORT_REPORT = Path("data/processed/zotero_bucket_sort.csv")
+BUCKET_LABELS = [f"{lo}-{lo + 10}" for lo in range(0, 100, 10)]
+
+# Taxonomy annotation batches: specs are git-tracked in TAXONOMY_BATCH_CONFIG_DIR,
+# outputs are in TAXONOMY_BATCH_DIR.
+TAXONOMY_BATCH_CONFIG_DIR = Path("config/taxonomy_batches")
+TAXONOMY_BATCH_DIR = Path("data/processed/taxonomy_batches")
 
 # WWCS taxonomy published at vocab.evidence-repository.org, imported as a NACSOS
 # annotation scheme (see nacsos_rw/import_taxonomy.py). Downloaded vocabularies and the
