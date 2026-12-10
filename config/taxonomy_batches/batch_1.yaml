@@ -6,14 +6,14 @@ groups:
 - members:
   - arlette.robertvassy
   - zaidie.long
-  n: 20
+  n: 16
 - members:
   - leah.mwai
   - maria.pontes
-  n: 20
+  n: 16
 - members:
   - jessica.smith
   - niklas.doebbeling
-  n: 20
+  n: 16
 exclude_previous_batches: true
 deet_validation: true
