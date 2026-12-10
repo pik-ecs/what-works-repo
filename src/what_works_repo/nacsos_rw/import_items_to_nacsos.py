@@ -36,8 +36,10 @@ POLL_SECONDS = 10
 TIMEOUT_SECONDS = 4 * 60 * 60
 
 
-def import_items(items: Path, batch_number: int) -> None:
-    uploaded_path = upload_file(items, folder=f"what_works/batch_{batch_number}")
+def import_items(items: Path, batch_number: int, folder: str | None = None) -> None:
+    uploaded_path = upload_file(
+        items, folder=folder or f"what_works/batch_{batch_number}"
+    )
     logger.info(f"Uploaded {items} to nacsos-core as {uploaded_path}")
 
     import_details = call(get_import_details, import_id=settings.nacsos.import_id)

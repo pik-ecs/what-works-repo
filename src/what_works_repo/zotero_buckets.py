@@ -14,13 +14,12 @@ from datetime import UTC, datetime
 import typer
 
 from what_works_repo.batch import Batch
-from what_works_repo.constants import ZOTERO_SORT_REPORT
+from what_works_repo.constants import BUCKET_LABELS, ZOTERO_SORT_REPORT
 from what_works_repo.logging import logger
 from what_works_repo.settings import settings
 from what_works_repo.zotero_api import ZoteroClient
 from what_works_repo.zotero_pdfs import _SCOPUS_IN_EXTRA, client_from_settings
 
-BUCKET_LABELS = [f"{lo}-{lo + 10}" for lo in range(0, 100, 10)]
 _UPDATE_CHUNK = 50
 
 

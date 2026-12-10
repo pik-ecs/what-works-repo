@@ -181,3 +181,15 @@ def pdf_gap_fill(
     from what_works_repo.fer_harvest import run_gap_fill
 
     _report(run_gap_fill(dry_run=dry_run, limit=limit, retry_failed=retry_failed))
+
+
+@app.command()
+def taxonomy_batch_new(
+    number: Annotated[
+        int | None, typer.Argument(help="Batch number (default: next free).")
+    ] = None,
+) -> None:
+    """Create a taxonomy batch spec in config/taxonomy_batches/ with a prompt wizard."""
+    from what_works_repo.taxonomy_batch_wizard import main as wizard
+
+    wizard(number)

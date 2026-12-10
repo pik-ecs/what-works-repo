@@ -1,0 +1,19 @@
+vocab_version: '4.0'
+source:
+  zotero_bucket: 90-100
+seed: 20261209
+groups:
+- members:
+  - arlette.robertvassy
+  - zaidie.long
+  n: 16
+- members:
+  - leah.mwai
+  - maria.pontes
+  n: 16
+- members:
+  - jessica.smith
+  - niklas.doebbeling
+  n: 16
+exclude_previous_batches: true
+deet_validation: true

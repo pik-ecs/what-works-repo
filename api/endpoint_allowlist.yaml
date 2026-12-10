@@ -14,10 +14,15 @@ paths:
   - /api/annotations/annotate/scope/counts/{assignment_scope_id}
   - /api/annotations/annotate/assignments/scope/{assignment_scope_id}
   - /api/annotations/assignments/scope/
+  - /api/annotations/assignments/scope/{assignment_scope_id}
   - /api/annotations/assignments/scopes/
   - /api/annotations/config/scopes/bulk-add/
   - /api/annotations/bot/scopes
   - /api/annotations/config/items/
+  - /api/annotations/config/scopes/{scheme_id}
+  - /api/annotations/schemes/definition/
+  - /api/annotations/schemes/definition/{annotation_scheme_id}
+  - /api/annotations/schemes/list
   - /api/imports/import
   - /api/imports/import/{import_id}
   - /api/imports/import/{import_id}/revisions
@@ -25,3 +30,4 @@ paths:
   - /api/pipes/artefacts/files/upload
   - /api/item/info/{item_id}
   - /api/project/items/{item_type}/list/{page}/{page_size}
+  - /api/search/nql/query
